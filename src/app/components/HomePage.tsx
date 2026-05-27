@@ -475,7 +475,7 @@ export default function HomePage({
                 <div className="ctcdi"><i className="fa-solid fa-location-dot" /></div>
                 <div><div className="ctcdl">Dirección</div><div className="ctcdv">Av. 25 de Mayo 78, Local 5</div></div>
               </a>
-              <a href="https://wa.me/5491100000000?text=Hola!%20Quiero%20consultar%20sobre%20sus%20productos" target="_blank" rel="noopener noreferrer" className="ctcd">
+              <a href="https://wa.me/5491144078728?text=Hola!%20Quiero%20consultar%20sobre%20sus%20productos" target="_blank" rel="noopener noreferrer" className="ctcd">
                 <div className="ctcdi"><i className="fa-brands fa-whatsapp" /></div>
                 <div><div className="ctcdl">WhatsApp</div><div className="ctcdv">Consultá por aquí</div></div>
               </a>
@@ -537,7 +537,7 @@ export default function HomePage({
               <p className="ftag">El primer local de suplementos deportivos en San Vicente. Calidad, asesoramiento y los mejores precios.</p>
               <div className="fsoc">
                 <a href="https://www.instagram.com/suplementos.sanvi" className="fsl" target="_blank" rel="noopener noreferrer"><i className="fa-brands fa-instagram" /></a>
-                <a href="https://wa.me/5491100000000" className="fsl" target="_blank" rel="noopener noreferrer"><i className="fa-brands fa-whatsapp" /></a>
+                <a href="https://wa.me/5491144078728" className="fsl" target="_blank" rel="noopener noreferrer"><i className="fa-brands fa-whatsapp" /></a>
                 <a href="https://www.tiktok.com/@suplementos.sanvi" className="fsl" target="_blank" rel="noopener noreferrer"><i className="fa-brands fa-tiktok" /></a>
               </div>
             </div>
@@ -573,7 +573,7 @@ export default function HomePage({
             </div>
           </div>
           <div className="fb">
-            <p className="fcp">© 2025 <span>Suplementos Sanvi</span>. Todos los derechos reservados.</p>
+            <p className="fcp">© 2026 <span>Suplementos Sanvi</span>. Todos los derechos reservados.</p>
             <p className="fcp">San Vicente, Buenos Aires 🇦🇷</p>
           </div>
         </div>
@@ -581,7 +581,7 @@ export default function HomePage({
 
       {/* WhatsApp float */}
       <a
-        href="https://wa.me/5491100000000?text=Hola!%20Vi%20su%20p%C3%A1gina%20y%20quiero%20consultar%20sobre%20sus%20productos%20%F0%9F%92%AA"
+        href="https://wa.me/5491144078728?text=Hola!%20Vi%20su%20p%C3%A1gina%20y%20quiero%20consultar%20sobre%20sus%20productos%20%F0%9F%92%AA"
         target="_blank"
         rel="noopener noreferrer"
         className="wa"

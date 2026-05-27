@@ -50,7 +50,7 @@ export default function ProductoDetalle({
     `¡Hola Suplementos Sanvi! 👋 Quiero consultar sobre el producto:\n\n` +
     `*${producto.nombre}*${saborLabel ? ` — Sabor: ${saborLabel}` : ''} — ${formatPrice(precioFinal)}` +
     `\n\n¿Tienen stock disponible?`
-  const whatsappHref = `https://wa.me/5491100000000?text=${encodeURIComponent(whatsappMsg)}`
+  const whatsappHref = `https://wa.me/5491144078728?text=${encodeURIComponent(whatsappMsg)}`
 
   const handleAdd = () => {
     if (sinStock) return
@@ -307,7 +307,7 @@ export default function ProductoDetalle({
       </div>
 
       <a
-        href="https://wa.me/5491100000000?text=Hola!%20Vi%20su%20p%C3%A1gina%20y%20quiero%20consultar%20sobre%20sus%20productos%20%F0%9F%92%AA"
+        href="https://wa.me/5491144078728?text=Hola!%20Vi%20su%20p%C3%A1gina%20y%20quiero%20consultar%20sobre%20sus%20productos%20%F0%9F%92%AA"
         target="_blank"
         rel="noopener noreferrer"
         className="wa"

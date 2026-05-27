@@ -98,7 +98,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       msg += `• ${label} x${i.qty} — ${formatPrice(i.precio * i.qty)}\n`
     })
     msg += `\n*TOTAL: ${formatPrice(cartTotal)}*\n\n¿Cuál sería el costo del envío?`
-    return `https://wa.me/5491100000000?text=${encodeURIComponent(msg)}`
+    return `https://wa.me/5491144078728?text=${encodeURIComponent(msg)}`
   }, [cart, cartTotal])
 
   return (
