@@ -31,7 +31,7 @@ button{font-family:inherit;font-size:inherit;line-height:inherit;color:inherit;}
 
 /* CURSOR */
 #cr{width:8px;height:8px;background:var(--y);border-radius:50%;position:fixed;pointer-events:none;z-index:10000;transform:translate(-50%,-50%);transition:width .15s,height .15s;mix-blend-mode:difference;}
-#cf{width:32px;height:32px;border:1.5px solid var(--y);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:all .08s linear;opacity:.5;}
+#cf{width:32px;height:32px;border:1.5px solid var(--y);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:all .08s linear;opacity:.5;mix-blend-mode:difference;}
 #cr.ch{width:18px;height:18px;}
 #cf.ch{width:48px;height:48px;opacity:.25;}
 

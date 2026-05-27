@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useMemo } from 'react'
-import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import type { Producto, Categoria } from '@/types/database'
 import { useCart } from '../components/CartProvider'
 import SiteNav from '../components/SiteNav'
@@ -15,6 +15,7 @@ export default function ProductosClient({
   categorias: Categoria[]
 }) {
   const { addToCart } = useCart()
+  const router = useRouter()
   const [filter, setFilter] = useState('todos')
   const [sort, setSort] = useState('default')
   const [searchQ, setSearchQ] = useState('')
@@ -144,32 +145,30 @@ export default function ProductosClient({
                     const slug = p.categoria?.slug ?? ''
                     const hasOffer = p.precio_oferta !== null
                     return (
-                      <div key={p.id} className="pc pc-browse">
+                      <Link key={p.id} href={`/productos/${p.id}`} className="pc pc-browse">
                         {hasOffer && <span className="pbdg bh">Oferta</span>}
-                        <Link href={`/productos/${p.id}`} className="pc-link">
-                          <div className="pic">
-                            {p.imagen_url ? (
-                              <img src={p.imagen_url} alt={p.nombre} className="pic-img" />
-                            ) : (
-                              <>
-                                <span className="pbgt">{getCatBgText(slug)}</span>
-                                <span className="pem">{CAT_EMOJIS[slug] ?? '💊'}</span>
-                              </>
-                            )}
-                          </div>
-                          <div className="pnf pc-link-nf">
-                            <div className="pcat">{CAT_LABELS[slug] ?? p.categoria?.nombre ?? ''}</div>
-                            <div className="pname">{p.nombre}</div>
-                            <div className="pdesc">{p.descripcion}</div>
-                          </div>
-                        </Link>
-                        <div className="pfoot pc-foot-sep">
+                        <div className="pic">
+                          {p.imagen_url ? (
+                            <img src={p.imagen_url} alt={p.nombre} className="pic-img" />
+                          ) : (
+                            <>
+                              <span className="pbgt">{getCatBgText(slug)}</span>
+                              <span className="pem">{CAT_EMOJIS[slug] ?? '💊'}</span>
+                            </>
+                          )}
+                        </div>
+                        <div className="pnf pc-link-nf">
+                          <div className="pcat">{CAT_LABELS[slug] ?? p.categoria?.nombre ?? ''}</div>
+                          <div className="pname">{p.nombre}</div>
+                          <div className="pdesc">{p.descripcion}</div>
+                        </div>
+                        <div className="pfoot pc-foot-sep" onClick={e => e.stopPropagation()}>
                           <span className="pprice">{formatPrice(p.precio_oferta ?? p.precio)}</span>
-                          <button className="badd" onClick={() => addToCart(p)}>
+                          <button className="badd" onClick={e => { e.stopPropagation(); addToCart(p) }}>
                             <i className="fa-solid fa-plus" />AGREGAR
                           </button>
                         </div>
-                      </div>
+                      </Link>
                     )
                   })
                 )}

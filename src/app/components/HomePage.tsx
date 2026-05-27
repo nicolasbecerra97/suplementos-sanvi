@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useMemo } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import type { Producto, Categoria } from '@/types/database'
 import { useCart } from './CartProvider'
 import { CAT_EMOJIS, CAT_LABELS, getCatBgText, formatPrice } from '@/lib/catalog'
@@ -16,6 +17,7 @@ export default function HomePage({
   categorias: Categoria[]
 }) {
   const { cartOpen, setCartOpen, addToCart, cartCount } = useCart()
+  const router = useRouter()
   const [searchOpen, setSearchOpen] = useState(false)
   const [filter, setFilter] = useState('todos')
   const [sort, setSort] = useState('default')
@@ -349,7 +351,7 @@ export default function HomePage({
                 const slug = p.categoria?.slug ?? ''
                 const hasOffer = p.precio_oferta !== null
                 return (
-                  <div key={p.id} className="pc">
+                  <div key={p.id} className="pc" onClick={() => router.push(`/productos/${p.id}`)}>
                     {hasOffer && <span className="pbdg bh">Oferta</span>}
                     <div className="pic">
                       {p.imagen_url ? (
@@ -369,7 +371,7 @@ export default function HomePage({
                         <span className="pprice">
                           {formatPrice(p.precio_oferta ?? p.precio)}
                         </span>
-                        <button className="badd" onClick={() => addToCart(p)}>
+                        <button className="badd" onClick={e => { e.stopPropagation(); addToCart(p) }}>
                           <i className="fa-solid fa-plus" />AGREGAR
                         </button>
                       </div>
