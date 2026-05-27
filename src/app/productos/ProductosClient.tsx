@@ -158,6 +158,7 @@ export default function ProductosClient({
                         </div>
                         <div className="pnf pc-link-nf">
                           <div className="pcat">{CAT_LABELS[slug] ?? p.categoria?.nombre ?? ''}</div>
+                          {p.marca && <div className="pmarca">{p.marca.nombre}</div>}
                           <div className="pname">{p.nombre}</div>
                           <div className="pdesc">{p.descripcion}</div>
                         </div>

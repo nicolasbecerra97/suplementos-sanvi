@@ -77,8 +77,8 @@ export default function ProductoDetalle({
             {/* Left — visual */}
             <div className="det-img">
               <div className="det-img-box">
-                {producto.imagen_url ? (
-                  <img src={producto.imagen_url} alt={producto.nombre} className="det-img-real" />
+                {(varianteSel?.imagen_url ?? producto.imagen_url) ? (
+                  <img src={varianteSel?.imagen_url ?? producto.imagen_url!} alt={producto.nombre} className="det-img-real" />
                 ) : (
                   <>
                     <span className="det-img-bg">{getCatBgText(slug)}</span>
@@ -94,6 +94,11 @@ export default function ProductoDetalle({
             {/* Right — info */}
             <div className="det-info">
               <div className="det-cat">{CAT_LABELS[slug] ?? producto.categoria?.nombre ?? ''}</div>
+              {producto.marca && (
+                <div style={{ fontFamily: 'var(--fb)', fontSize: '.75rem', color: 'var(--tm)', marginTop: '.2rem' }}>
+                  {producto.marca.nombre}
+                </div>
+              )}
 
               {/* Peso neto badge */}
               {producto.peso_neto && (

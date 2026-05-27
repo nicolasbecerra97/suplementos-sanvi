@@ -6,6 +6,13 @@ export type Categoria = {
   created_at: string
 }
 
+export type Marca = {
+  id: string
+  nombre: string
+  slug: string
+  created_at: string
+}
+
 export type Producto = {
   id: string
   nombre: string
@@ -13,11 +20,14 @@ export type Producto = {
   precio: number
   precio_oferta: number | null
   categoria_id: string
+  marca_id: string | null
   imagen_url: string | null
   stock: number
   activo: boolean
+  orden: number
   created_at: string
   categoria?: Categoria
+  marca?: Marca
   beneficios: string[] | null
   modo_uso: string | null
   ingredientes: string | null
@@ -31,6 +41,7 @@ export type ProductoVariante = {
   sabor: string
   stock: number
   precio_especial: number | null
+  imagen_url: string | null
   activo: boolean
 }
 

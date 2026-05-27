@@ -1,10 +1,12 @@
 import { supabase } from '@/lib/supabase'
-import type { Categoria, Producto, ProductoVariante } from '@/types/database'
+import type { Categoria, Marca, Producto, ProductoVariante } from '@/types/database'
+
+const PRODUCTO_SELECT = '*, categoria:categorias(id, nombre, slug), marca:marcas(id, nombre, slug)'
 
 export async function getProductos(limit?: number): Promise<Producto[]> {
   let query = supabase
     .from('productos')
-    .select('*, categoria:categorias(*)')
+    .select(PRODUCTO_SELECT)
     .eq('activo', true)
     .order('orden', { ascending: true })
 
@@ -24,7 +26,7 @@ export async function getProductos(limit?: number): Promise<Producto[]> {
 export async function getProductosPorCategoria(categoriaSlug: string): Promise<Producto[]> {
   const { data, error } = await supabase
     .from('productos')
-    .select('*, categoria:categorias!inner(*)')
+    .select('*, categoria:categorias!inner(id, nombre, slug), marca:marcas(id, nombre, slug)')
     .eq('activo', true)
     .eq('categorias.slug', categoriaSlug)
     .order('nombre')
@@ -41,7 +43,7 @@ export async function getProductosPorCategoria(categoriaSlug: string): Promise<P
 export async function getProductoById(id: string): Promise<Producto> {
   const { data, error } = await supabase
     .from('productos')
-    .select('*, categoria:categorias(*)')
+    .select(PRODUCTO_SELECT)
     .eq('id', id)
     .single()
 
@@ -54,14 +56,22 @@ export async function getProductoById(id: string): Promise<Producto> {
 }
 
 export async function getVariantesByProductoId(productoId: string): Promise<ProductoVariante[]> {
-  console.log('Buscando variantes para:', productoId)
   const { data, error } = await supabase
     .from('producto_variantes')
-    .select('*')
+    .select('id, producto_id, sabor, stock, precio_especial, imagen_url, activo')
     .eq('producto_id', productoId)
     .eq('activo', true)
-  console.log('Resultado variantes:', { data, error })
+  if (error) console.error('[getVariantesByProductoId]', error.message)
   return data || []
+}
+
+export async function getMarcas(): Promise<Marca[]> {
+  const { data, error } = await supabase
+    .from('marcas')
+    .select('*')
+    .order('nombre')
+  if (error) console.error('[getMarcas]', error.message)
+  return data ?? []
 }
 
 export async function getCategorias(): Promise<Categoria[]> {

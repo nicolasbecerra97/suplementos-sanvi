@@ -363,6 +363,7 @@ export default function HomePage({
                     </div>
                     <div className="pnf">
                       <div className="pcat">{CAT_LABELS[slug] ?? p.categoria?.nombre ?? ''}</div>
+                      {p.marca && <div className="pmarca">{p.marca.nombre}</div>}
                       <div className="pname">{p.nombre}</div>
                       <div className="pdesc">{p.descripcion}</div>
                       <div className="pfoot">
