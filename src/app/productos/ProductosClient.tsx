@@ -145,7 +145,7 @@ export default function ProductosClient({
                     const slug = p.categoria?.slug ?? ''
                     const hasOffer = p.precio_oferta !== null
                     return (
-                      <Link key={p.id} href={`/productos/${p.id}`} className="pc pc-browse">
+                      <div key={p.id} className="pc pc-browse" onClick={() => router.push(`/productos/${p.id}`)}>
                         {hasOffer && <span className="pbdg bh">Oferta</span>}
                         <div className="pic">
                           {p.imagen_url ? (
@@ -168,7 +168,7 @@ export default function ProductosClient({
                             <i className="fa-solid fa-plus" />AGREGAR
                           </button>
                         </div>
-                      </Link>
+                      </div>
                     )
                   })
                 )}
