@@ -1,12 +1,16 @@
 import { supabase } from '@/lib/supabase'
 import type { Categoria, Producto, ProductoVariante } from '@/types/database'
 
-export async function getProductos(): Promise<Producto[]> {
-  const { data, error } = await supabase
+export async function getProductos(limit?: number): Promise<Producto[]> {
+  let query = supabase
     .from('productos')
     .select('*, categoria:categorias(*)')
     .eq('activo', true)
-    .order('nombre')
+    .order('orden', { ascending: true })
+
+  if (limit) query = query.limit(limit)
+
+  const { data, error } = await query
 
   if (error) {
     console.error('[getProductos] Supabase error:', error.message, error.details, error.hint)

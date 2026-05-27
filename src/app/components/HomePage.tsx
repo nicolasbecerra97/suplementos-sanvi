@@ -87,13 +87,14 @@ export default function HomePage({
     return () => observer.disconnect()
   }, [])
 
-  const filteredProducts = useMemo(() => {
+  // Always exactly 8. Default keeps server order (orden asc). Price sorts on all products.
+  const displayedProducts = useMemo(() => {
     let arr = filter === 'todos'
       ? [...productos]
       : productos.filter(p => p.categoria?.slug === filter)
     if (sort === 'asc') arr.sort((a, b) => a.precio - b.precio)
     else if (sort === 'desc') arr.sort((a, b) => b.precio - a.precio)
-    return arr
+    return arr.slice(0, 8)
   }, [productos, filter, sort])
 
   const searchResults = useMemo(() => {
@@ -124,9 +125,6 @@ export default function HomePage({
     setFilter(slug)
     scrollTo('productos')
   }
-
-  // Only show 8 products on the homepage
-  const displayedProducts = filteredProducts.slice(0, 8)
 
   return (
     <>
