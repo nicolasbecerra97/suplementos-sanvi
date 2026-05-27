@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suplementos Sanvi | San Vicente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --y: #F5C400;
+  --yb: #FFE04D;
+  --yd: #C49A00;
+  --yg: rgba(245,196,0,.25);
+  --b0: #060606;
+  --b1: #0B0B0B;
+  --b2: #111;
+  --b3: #181818;
+  --b4: #1E1E1E;
+  --b5: #2A2A2A;
+  --tw: #FFFFFF;
+  --ts: #AAAAAA;
+  --tm: #666;
+  --fd: 'Bebas Neue',sans-serif;
+  --fc: 'Barlow Condensed',sans-serif;
+  --fb: 'Plus Jakarta Sans',sans-serif;
+  --nh: 68px;
+  --tr: all .3s cubic-bezier(.4,0,.2,1);
+  --r: 12px;
+  --rl: 20px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--y) #111;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:#111;}
+::-webkit-scrollbar-thumb{background:var(--y);border-radius:3px;}
+body{font-family:var(--fb);background:var(--b0);color:var(--tw);overflow-x:hidden;cursor:none;}
+
+/* CURSOR */
+#cr{width:8px;height:8px;background:var(--y);border-radius:50%;position:fixed;pointer-events:none;z-index:10000;transform:translate(-50%,-50%);transition:width .15s,height .15s;mix-blend-mode:difference;}
+#cf{width:32px;height:32px;border:1.5px solid var(--y);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:all .08s linear;opacity:.5;}
+.ch #cr{width:18px;height:18px;}
+.ch #cf{width:48px;height:48px;opacity:.25;}
+
+/* NOISE */
+body::after{content:'';position:fixed;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");pointer-events:none;z-index:1;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;height:var(--nh);z-index:500;background:rgba(6,6,6,.8);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid rgba(245,196,0,.08);transition:var(--tr);}
+nav.s{background:rgba(6,6,6,.97);border-bottom-color:rgba(245,196,0,.15);}
+.ni{max-width:1380px;margin:0 auto;padding:0 2rem;height:100%;display:flex;align-items:center;justify-content:space-between;}
+.nl{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.nli{width:38px;height:38px;background:var(--y);border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:1.2rem;color:var(--b0);letter-spacing:1px;}
+.nlt{font-family:var(--fd);font-size:1.45rem;letter-spacing:2px;color:var(--tw);line-height:1;}
+.nlt span{color:var(--y);}
+.nm{display:flex;align-items:center;gap:1.75rem;list-style:none;}
+.nm a{font-family:var(--fc);font-size:.85rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ts);text-decoration:none;transition:var(--tr);position:relative;}
+.nm a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1.5px;background:var(--y);transition:width .3s ease;}
+.nm a:hover{color:var(--y);}
+.nm a:hover::after{width:100%;}
+.na{display:flex;align-items:center;gap:.75rem;}
+.nb,.nc{background:none;border:none;color:var(--ts);cursor:pointer;font-size:1rem;padding:8px;border-radius:8px;transition:var(--tr);position:relative;}
+.nb:hover,.nc:hover{color:var(--y);background:rgba(245,196,0,.1);}
+.nbg{position:absolute;top:3px;right:3px;background:var(--y);color:var(--b0);font-size:.55rem;font-weight:700;width:14px;height:14px;border-radius:50%;display:none;align-items:center;justify-content:center;}
+.nbg.v{display:flex;}
+
+/* SEARCH OVERLAY */
+.so{position:fixed;inset:0;background:rgba(0,0,0,.96);z-index:800;display:flex;align-items:flex-start;justify-content:center;padding-top:14vh;opacity:0;pointer-events:none;transition:opacity .3s ease;backdrop-filter:blur(12px);}
+.so.o{opacity:1;pointer-events:all;}
+.sb{width:100%;max-width:680px;padding:0 2rem;}
+.sbh{display:flex;align-items:center;gap:1rem;border-bottom:2px solid var(--y);padding-bottom:1rem;}
+.sbh i{color:var(--y);font-size:1.4rem;}
+.si{flex:1;background:none;border:none;outline:none;font-family:var(--fc);font-size:1.9rem;font-weight:500;color:var(--tw);letter-spacing:1px;}
+.si::placeholder{color:var(--tm);}
+.sc{background:none;border:none;color:var(--tm);cursor:pointer;font-size:1.4rem;transition:color .2s;}
+.sc:hover{color:var(--y);}
+.sr{margin-top:2rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1rem;}
+
+/* CART */
+.co{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:600;opacity:0;pointer-events:none;transition:opacity .3s ease;backdrop-filter:blur(4px);}
+.co.o{opacity:1;pointer-events:all;}
+.cs{position:fixed;top:0;right:0;width:min(400px,100vw);height:100vh;background:var(--b1);border-left:1px solid var(--b4);z-index:700;transform:translateX(100%);transition:transform .4s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;}
+.cs.o{transform:translateX(0);}
+.ch2{padding:1.5rem 1.5rem 1rem;border-bottom:1px solid var(--b4);display:flex;align-items:center;justify-content:space-between;}
+.ct{font-family:var(--fd);font-size:1.5rem;letter-spacing:2px;}
+.ct span{color:var(--y);}
+.cc{background:rgba(245,196,0,.1);border:1px solid var(--b4);color:var(--tw);cursor:pointer;font-size:.95rem;width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;transition:var(--tr);}
+.cc:hover{background:var(--y);color:var(--b0);}
+.ci{flex:1;overflow-y:auto;padding:1.25rem;display:flex;flex-direction:column;gap:.9rem;}
+.ce{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:1rem;color:var(--tm);}
+.ce i{font-size:2.5rem;color:var(--b4);}
+.ce p{font-family:var(--fc);font-size:.95rem;letter-spacing:1px;}
+.cit{display:flex;gap:1rem;background:var(--b2);border:1px solid var(--b3);border-radius:var(--r);padding:.9rem;}
+.cii{width:64px;height:64px;border-radius:8px;background:linear-gradient(135deg,#1a1a1a,#222);display:flex;align-items:center;justify-content:center;font-size:1.7rem;flex-shrink:0;}
+.cin{font-family:var(--fc);font-size:.9rem;font-weight:600;margin-bottom:.2rem;}
+.civ{font-size:.7rem;color:var(--tm);margin-bottom:.4rem;}
+.cip{font-family:var(--fd);font-size:.95rem;color:var(--y);letter-spacing:1px;}
+.cic{display:flex;align-items:center;gap:.4rem;margin-top:.4rem;}
+.qb{width:24px;height:24px;background:var(--b4);border:none;border-radius:6px;cursor:pointer;color:var(--tw);font-size:.7rem;display:flex;align-items:center;justify-content:center;transition:var(--tr);}
+.qb:hover{background:var(--y);color:var(--b0);}
+.qd{font-family:var(--fc);font-size:.85rem;font-weight:600;width:26px;text-align:center;}
+.cir{background:none;border:none;color:var(--tm);cursor:pointer;font-size:.8rem;align-self:flex-start;padding:4px;border-radius:4px;transition:var(--tr);}
+.cir:hover{color:#ff4444;}
+.cf2{padding:1.25rem;border-top:1px solid var(--b4);}
+.cst{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;}
+.csl{font-family:var(--fc);font-size:.8rem;letter-spacing:1px;text-transform:uppercase;color:var(--tm);}
+.csa{font-family:var(--fd);font-size:1.5rem;color:var(--y);letter-spacing:1px;}
+.bco{display:flex;align-items:center;justify-content:center;gap:.7rem;width:100%;padding:.9rem;background:var(--y);color:var(--b0);border:none;border-radius:var(--r);font-family:var(--fc);font-size:.9rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:var(--tr);text-decoration:none;}
+.bco:hover{background:var(--yb);transform:translateY(-2px);box-shadow:0 8px 24px rgba(245,196,0,.3);}
+
+/* HERO */
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden;padding-top:var(--nh);}
+.hbg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 70% 50%,rgba(245,196,0,.07) 0,transparent 60%),radial-gradient(ellipse 40% 50% at 15% 85%,rgba(245,196,0,.04) 0,transparent 50%),var(--b0);}
+.hbg::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(245,196,0,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(245,196,0,.035) 1px,transparent 1px);background-size:55px 55px;mask-image:radial-gradient(ellipse 90% 80% at 50% 50%,black 20%,transparent 100%);}
+.hbm{position:absolute;top:-10%;right:18%;width:1.5px;height:120%;background:linear-gradient(180deg,transparent,rgba(245,196,0,.35),transparent);transform:rotate(12deg);animation:bp 3.5s ease-in-out infinite;}
+.hbm2{position:absolute;top:-10%;right:38%;width:1px;height:120%;background:linear-gradient(180deg,transparent,rgba(245,196,0,.15),transparent);transform:rotate(12deg);animation:bp 3.5s ease-in-out infinite 1.2s;}
+@keyframes bp{0%,100%{opacity:.3;}50%{opacity:1;}}
+.hc{position:relative;z-index:2;max-width:1380px;margin:0 auto;padding:0 2rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;width:100%;}
+.htag{display:inline-flex;align-items:center;gap:.5rem;background:rgba(245,196,0,.1);border:1px solid rgba(245,196,0,.3);border-radius:50px;padding:.35rem 1rem;font-family:var(--fc);font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--y);margin-bottom:1.4rem;animation:fiu .6s ease both;}
+.dot2{width:5px;height:5px;background:var(--y);border-radius:50%;animation:bl 2s ease infinite;}
+@keyframes bl{0%,100%{opacity:1;}50%{opacity:0;}}
+.ht{font-family:var(--fd);font-size:clamp(3.8rem,7.5vw,7rem);line-height:.9;letter-spacing:2px;margin-bottom:1.4rem;animation:fiu .6s .2s ease both;}
+.ht .l2{color:var(--y);}
+.ht .l3{-webkit-text-stroke:1px var(--tw);color:transparent;}
+.hs{font-size:.95rem;color:var(--ts);max-width:400px;line-height:1.75;margin-bottom:2.5rem;animation:fiu .6s .4s ease both;}
+.hctas{display:flex;gap:1rem;align-items:center;animation:fiu .6s .6s ease both;flex-wrap:wrap;}
+.bp1{display:inline-flex;align-items:center;gap:.7rem;padding:.85rem 1.75rem;background:var(--y);color:var(--b0);border:none;border-radius:var(--r);font-family:var(--fc);font-size:.9rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:var(--tr);}
+.bp1:hover{background:var(--yb);transform:translateY(-3px);box-shadow:0 10px 28px rgba(245,196,0,.35);}
+.bp2{display:inline-flex;align-items:center;gap:.7rem;padding:.85rem 1.75rem;background:transparent;color:var(--tw);border:1px solid var(--b5);border-radius:var(--r);font-family:var(--fc);font-size:.9rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:var(--tr);}
+.bp2:hover{border-color:var(--y);color:var(--y);transform:translateY(-3px);}
+.hv{position:relative;display:flex;align-items:center;justify-content:center;animation:fir .8s .3s ease both;}
+.hbl{font-family:var(--fd);font-size:clamp(7rem,14vw,13rem);color:transparent;-webkit-text-stroke:1px rgba(245,196,0,.12);letter-spacing:8px;line-height:1;position:absolute;z-index:0;animation:fl 7s ease-in-out infinite;}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(-2deg);}50%{transform:translateY(-18px) rotate(-2deg);}}
+.hps{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:.9rem;max-width:360px;}
+.hpc{background:var(--b2);border:1px solid var(--b4);border-radius:var(--rl);padding:1.4rem 1rem;display:flex;flex-direction:column;align-items:center;gap:.6rem;text-align:center;transition:var(--tr);cursor:pointer;text-decoration:none;color:var(--tw);}
+.hpc:hover{border-color:var(--y);transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.4),0 0 30px rgba(245,196,0,.1);}
+.hpc.ft{grid-column:span 2;flex-direction:row;text-align:left;padding:1.1rem 1.4rem;}
+.hci{font-size:2.3rem;}
+.hpc.ft .hci{font-size:2rem;}
+.hcn{font-family:var(--fc);font-size:.8rem;font-weight:600;letter-spacing:.5px;color:var(--ts);}
+.hcp{font-family:var(--fd);font-size:1.05rem;color:var(--y);letter-spacing:1px;}
+.hscr{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;color:var(--tm);font-family:var(--fc);font-size:.7rem;letter-spacing:2px;text-transform:uppercase;animation:fi 1s 1s ease both;}
+.sline{width:1px;height:38px;background:linear-gradient(180deg,var(--y),transparent);animation:sa 1.5s ease-in-out infinite;}
+@keyframes sa{0%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}51%{transform:scaleY(1);transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
+
+/* STATS */
+.sb2{background:var(--y);padding:1.2rem 0;overflow:hidden;}
+.sbi{max-width:1380px;margin:0 auto;padding:0 2rem;display:grid;grid-template-columns:repeat(4,1fr);}
+.sti{display:flex;align-items:center;gap:.9rem;padding:0 1.5rem;border-right:1px solid rgba(0,0,0,.12);}
+.sti:last-child{border-right:none;}
+.stic{font-size:1.3rem;color:rgba(0,0,0,.5);}
+.stn{font-family:var(--fd);font-size:1.4rem;color:var(--b0);letter-spacing:1px;line-height:1;}
+.stl{font-family:var(--fc);font-size:.65rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(0,0,0,.55);}
+
+/* TICKER */
+.tk{background:var(--b1);border-top:1px solid var(--b3);border-bottom:1px solid var(--b3);padding:.65rem 0;overflow:hidden;}
+.tki{display:flex;gap:0;white-space:nowrap;animation:tk 30s linear infinite;}
+.tkit{display:inline-flex;align-items:center;gap:1.2rem;padding:0 1.75rem;font-family:var(--fc);font-size:.8rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--tm);}
+.tkit .dy{color:var(--y);}
+@keyframes tk{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* SECTION COMMONS */
+.sec{padding:5.5rem 0;}
+.con{max-width:1380px;margin:0 auto;padding:0 2rem;}
+.sh{margin-bottom:2.5rem;}
+.stag{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--fc);font-size:.75rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--y);margin-bottom:.7rem;}
+.stag::before{content:'';display:block;width:18px;height:1.5px;background:var(--y);}
+.sti2{font-family:var(--fd);font-size:clamp(2.2rem,4.5vw,3.8rem);letter-spacing:2px;line-height:1;color:var(--tw);}
+.sti2 .hl{color:var(--y);}
+
+/* CATEGORIES */
+.catsec{padding:5rem 0;background:var(--b1);position:relative;}
+.catsec::before{content:'';position:absolute;top:-38px;left:0;right:0;height:78px;background:var(--b1);clip-path:polygon(0 55%,100% 0%,100% 100%,0 100%);}
+.catg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.9rem;margin-top:1.5rem;}
+.catc{background:var(--b2);border:1px solid var(--b4);border-radius:var(--rl);padding:1.75rem .9rem;display:flex;flex-direction:column;align-items:center;gap:.85rem;cursor:pointer;text-decoration:none;transition:var(--tr);position:relative;overflow:hidden;}
+.catc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--y);transform:scaleX(0);transition:transform .3s ease;}
+.catc:hover::after{transform:scaleX(1);}
+.catc:hover{border-color:rgba(245,196,0,.3);transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.4);}
+.cati{width:56px;height:56px;background:rgba(245,196,0,.1);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;transition:var(--tr);}
+.catc:hover .cati{background:var(--y);}
+.catn{font-family:var(--fc);font-size:.85rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;text-align:center;color:var(--tw);}
+.catct{font-size:.7rem;color:var(--tm);font-family:var(--fc);}
+
+/* PRODUCTS */
+.prsec{padding:5.5rem 0;}
+.pfb{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:2rem;flex-wrap:wrap;}
+.fps{display:flex;gap:.4rem;flex-wrap:wrap;}
+.fp{padding:.45rem 1.1rem;background:var(--b2);border:1px solid var(--b4);border-radius:50px;font-family:var(--fc);font-size:.8rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--ts);cursor:pointer;transition:var(--tr);}
+.fp.a,.fp:hover{background:var(--y);border-color:var(--y);color:var(--b0);}
+.pss{display:flex;align-items:center;gap:.6rem;font-family:var(--fc);font-size:.75rem;letter-spacing:1px;text-transform:uppercase;color:var(--tm);}
+.ps{background:var(--b2);border:1px solid var(--b4);border-radius:8px;padding:.35rem .7rem;color:var(--ts);font-family:var(--fc);font-size:.8rem;cursor:pointer;outline:none;}
+.ps:focus{border-color:var(--y);}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:1.4rem;}
+.pc{background:var(--b2);border:1px solid var(--b4);border-radius:var(--rl);overflow:hidden;transition:var(--tr);position:relative;cursor:pointer;}
+.pc:hover{border-color:rgba(245,196,0,.35);transform:translateY(-8px);box-shadow:0 28px 56px rgba(0,0,0,.5),0 0 35px rgba(245,196,0,.07);}
+.pbdg{position:absolute;top:.9rem;left:.9rem;z-index:2;padding:.25rem .65rem;border-radius:6px;font-family:var(--fc);font-size:.65rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;}
+.bn{background:var(--y);color:var(--b0);}
+.bh{background:#ef4444;color:#fff;}
+.bpr{background:#22c55e;color:#fff;}
+.bl2{background:#8b5cf6;color:#fff;}
+.pic{height:190px;background:linear-gradient(145deg,#111,#1a1a1a);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.pic::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(245,196,0,.05),transparent 70%);}
+.pem{font-size:3.8rem;position:relative;z-index:1;transition:transform .35s ease;}
+.pc:hover .pem{transform:scale(1.15) translateY(-4px);}
+.pbgt{position:absolute;font-family:var(--fd);font-size:3.6rem;letter-spacing:4px;color:rgba(245,196,0,.035);white-space:nowrap;}
+.pnf{padding:1.1rem;}
+.pcat{font-family:var(--fc);font-size:.65rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--y);margin-bottom:.3rem;}
+.pname{font-family:var(--fc);font-size:.98rem;font-weight:700;letter-spacing:.5px;color:var(--tw);margin-bottom:.25rem;line-height:1.3;}
+.pdesc{font-size:.75rem;color:var(--tm);line-height:1.6;margin-bottom:.85rem;}
+.pvars{display:flex;gap:.35rem;margin-bottom:.85rem;flex-wrap:wrap;}
+.pv{padding:.18rem .55rem;background:var(--b4);border:1px solid var(--b5);border-radius:20px;font-family:var(--fc);font-size:.65rem;font-weight:600;letter-spacing:.5px;color:var(--ts);cursor:pointer;transition:var(--tr);}
+.pv:hover,.pv.a{background:rgba(245,196,0,.15);border-color:var(--y);color:var(--y);}
+.pfoot{display:flex;align-items:center;justify-content:space-between;}
+.pprice{font-family:var(--fd);font-size:1.35rem;color:var(--tw);letter-spacing:1px;}
+.badd{display:flex;align-items:center;gap:.45rem;padding:.5rem 1.1rem;background:var(--y);color:var(--b0);border:none;border-radius:8px;font-family:var(--fc);font-size:.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:var(--tr);}
+.badd:hover{background:var(--yb);transform:scale(1.05);}
+.badd:active{transform:scale(.97);}
+.np{grid-column:1/-1;text-align:center;padding:3.5rem;color:var(--tm);font-family:var(--fc);font-size:1rem;letter-spacing:1px;}
+
+/* PROMO BANNER */
+.pbsec{padding:5rem 0;background:var(--b1);position:relative;overflow:hidden;}
+.pbsec::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(245,196,0,.07) 0,transparent 50%),radial-gradient(ellipse at 85% 50%,rgba(245,196,0,.05),transparent 60%);}
+.pbi{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;}
+.pbtit{font-family:var(--fd);font-size:clamp(2.8rem,5vw,4.8rem);letter-spacing:3px;line-height:.95;margin-bottom:1.4rem;color:var(--tw);}
+.pbtit .y{color:var(--y);}
+.pbsub{font-size:.95rem;color:var(--ts);line-height:1.75;margin-bottom:1.8rem;}
+.pbcs{display:flex;flex-direction:column;gap:.9rem;}
+.pbc{background:var(--b2);border:1px solid var(--b4);border-radius:var(--r);padding:1.1rem 1.4rem;display:flex;align-items:center;gap:1.1rem;transition:var(--tr);}
+.pbc:hover{border-color:rgba(245,196,0,.3);transform:translateX(8px);}
+.pbci{width:44px;height:44px;background:rgba(245,196,0,.1);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+.pbct{font-family:var(--fc);font-size:.9rem;font-weight:700;letter-spacing:.5px;margin-bottom:.2rem;}
+.pbcd{font-size:.75rem;color:var(--tm);}
+
+/* NOSOTROS */
+.nsec{padding:6rem 0;}
+.ni2{display:grid;grid-template-columns:1fr 1fr;gap:4.5rem;align-items:center;}
+.nvc{background:var(--b2);border:1px solid var(--b4);border-radius:22px;padding:2.75rem;position:relative;overflow:hidden;}
+.nvc::before{content:'SANVI';position:absolute;font-family:var(--fd);font-size:7.5rem;color:rgba(245,196,0,.03);right:-1rem;bottom:-1rem;letter-spacing:4px;}
+.nlog{width:72px;height:72px;background:var(--y);border-radius:18px;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:1.7rem;color:var(--b0);letter-spacing:2px;margin-bottom:1.75rem;}
+.nct{font-family:var(--fd);font-size:2.2rem;letter-spacing:2px;line-height:1;margin-bottom:.9rem;}
+.ncp{font-size:.85rem;color:var(--ts);line-height:1.8;}
+.nstg{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:1.75rem;}
+.nst{background:rgba(245,196,0,.05);border:1px solid rgba(245,196,0,.1);border-radius:10px;padding:.9rem;text-align:center;}
+.nstnum{font-family:var(--fd);font-size:1.9rem;color:var(--y);letter-spacing:2px;line-height:1;}
+.nstl{font-family:var(--fc);font-size:.62rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--tm);margin-top:.25rem;}
+.nac{position:absolute;top:-1.25rem;right:-1.25rem;background:var(--y);border-radius:14px;padding:.85rem 1.25rem;display:flex;align-items:center;gap:.6rem;box-shadow:0 16px 36px rgba(245,196,0,.3);}
+.nai{font-size:1.3rem;}
+.nat{font-family:var(--fd);font-size:.95rem;color:var(--b0);letter-spacing:1px;}
+.ntxt .stag{margin-bottom:.7rem;}
+.ntxt .sti2{margin-bottom:1.4rem;}
+.nbody{font-size:.9rem;color:var(--ts);line-height:1.8;margin-bottom:1.25rem;}
+.nvals{display:flex;flex-direction:column;gap:.65rem;margin-top:1.75rem;}
+.nval{display:flex;align-items:center;gap:.9rem;padding:.65rem .9rem;background:var(--b2);border:1px solid var(--b4);border-radius:var(--r);transition:var(--tr);}
+.nval:hover{border-color:rgba(245,196,0,.3);transform:translateX(5px);}
+.nval i{color:var(--y);width:18px;text-align:center;font-size:.9rem;}
+.nvalt{font-family:var(--fc);font-size:.85rem;font-weight:600;letter-spacing:.5px;}
+
+/* ENVÍOS */
+.esec{padding:5rem 0;background:var(--y);position:relative;overflow:hidden;}
+.esec::before{content:'ENVÍOS';position:absolute;font-family:var(--fd);font-size:14rem;color:rgba(0,0,0,.04);right:-2rem;top:50%;transform:translateY(-50%);letter-spacing:10px;white-space:nowrap;pointer-events:none;}
+.ei{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;}
+.etit{font-family:var(--fd);font-size:clamp(2.8rem,5vw,4.8rem);color:var(--b0);letter-spacing:3px;line-height:1;margin-bottom:.9rem;}
+.esub{font-family:var(--fc);font-size:1rem;color:rgba(0,0,0,.55);font-weight:500;letter-spacing:1px;margin-bottom:1.75rem;}
+.eig{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;}
+.eic{background:rgba(0,0,0,.07);border-radius:var(--r);padding:1.1rem;}
+.eic .eii{font-size:1.4rem;margin-bottom:.4rem;}
+.eic .eit{font-family:var(--fc);font-size:.85rem;font-weight:700;letter-spacing:1px;color:var(--b0);margin-bottom:.2rem;}
+.eic .eid{font-size:.75rem;color:rgba(0,0,0,.55);line-height:1.5;}
+.ev{display:flex;align-items:center;justify-content:center;}
+.ebi{font-size:7.5rem;animation:fl 4.5s ease-in-out infinite;filter:drop-shadow(0 20px 28px rgba(0,0,0,.2));}
+
+/* CONTACTO */
+.ctsec{padding:6rem 0;}
+.cti{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start;}
+.ctcds{display:flex;flex-direction:column;gap:.85rem;margin-bottom:2rem;}
+.ctcd{display:flex;align-items:center;gap:1.1rem;padding:1.1rem 1.4rem;background:var(--b2);border:1px solid var(--b4);border-radius:var(--r);transition:var(--tr);text-decoration:none;color:var(--tw);}
+.ctcd:hover{border-color:rgba(245,196,0,.3);transform:translateX(7px);}
+.ctcdi{width:42px;height:42px;background:rgba(245,196,0,.1);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--y);flex-shrink:0;}
+.ctcdl{font-family:var(--fc);font-size:.65rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--tm);}
+.ctcdv{font-family:var(--fc);font-size:.95rem;font-weight:600;}
+.horg{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;padding:1.4rem;background:var(--b2);border:1px solid var(--b4);border-radius:var(--r);}
+.hor{display:flex;flex-direction:column;gap:.2rem;}
+.hord{font-family:var(--fc);font-size:.65rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--tm);}
+.hort{font-family:var(--fd);font-size:.95rem;color:var(--y);letter-spacing:1px;}
+.mp{background:var(--b2);border:1px solid var(--b4);border-radius:20px;overflow:hidden;height:400px;position:relative;display:flex;align-items:center;justify-content:center;}
+.mp::before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(245,196,0,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(245,196,0,.025) 1px,transparent 1px);background-size:28px 28px;}
+.mpi{text-align:center;position:relative;z-index:1;}
+.mpp{font-size:3.8rem;margin-bottom:.9rem;animation:bnc 2s ease-in-out infinite;}
+@keyframes bnc{0%,100%{transform:translateY(0);}50%{transform:translateY(-9px);}}
+.mpa{font-family:var(--fd);font-size:1.4rem;letter-spacing:2px;margin-bottom:.4rem;}
+.mpc{font-family:var(--fc);font-size:.8rem;color:var(--y);letter-spacing:2px;text-transform:uppercase;margin-bottom:1.4rem;}
+.bmaps{display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.4rem;background:var(--y);color:var(--b0);border:none;border-radius:8px;font-family:var(--fc);font-size:.8rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:var(--tr);}
+.bmaps:hover{background:var(--yb);transform:translateY(-2px);}
+
+/* INSTAGRAM */
+.igsec{padding:5rem 0;background:var(--b1);text-align:center;}
+.igh{display:inline-flex;align-items:center;gap:.7rem;margin-top:1.25rem;margin-bottom:2.5rem;text-decoration:none;color:var(--ts);font-family:var(--fc);font-size:1rem;letter-spacing:1px;transition:color .2s;}
+.igh:hover{color:var(--y);}
+.igh i{color:var(--y);font-size:1.2rem;}
+.igg{display:grid;grid-template-columns:repeat(5,1fr);gap:.45rem;}
+.igp{aspect-ratio:1;background:var(--b2);border:1px solid var(--b4);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:2rem;transition:var(--tr);cursor:pointer;}
+.igp:hover{border-color:var(--y);transform:scale(1.05);}
+
+/* FOOTER */
+footer{background:var(--b0);border-top:1px solid var(--b3);padding:3.5rem 0 1.75rem;}
+.fi{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:2.5rem;}
+.fl{display:flex;align-items:center;gap:10px;margin-bottom:1.1rem;text-decoration:none;}
+.fli{width:36px;height:36px;background:var(--y);border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:1.1rem;color:var(--b0);}
+.flt{font-family:var(--fd);font-size:1.3rem;letter-spacing:2px;color:var(--tw);}
+.flt span{color:var(--y);}
+.ftag{font-size:.82rem;color:var(--tm);line-height:1.7;max-width:260px;margin-bottom:1.25rem;}
+.fsoc{display:flex;gap:.65rem;}
+.fsl{width:34px;height:34px;background:var(--b2);border:1px solid var(--b4);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--tm);text-decoration:none;font-size:.85rem;transition:var(--tr);}
+.fsl:hover{background:var(--y);border-color:var(--y);color:var(--b0);transform:translateY(-3px);}
+.fct{font-family:var(--fc);font-size:.72rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--ts);margin-bottom:1.25rem;}
+.fls{list-style:none;display:flex;flex-direction:column;gap:.65rem;}
+.fls a{font-size:.85rem;color:var(--tm);text-decoration:none;transition:color .2s;}
+.fls a:hover{color:var(--y);}
+.fb{padding-top:1.75rem;border-top:1px solid var(--b3);display:flex;align-items:center;justify-content:space-between;}
+.fcp{font-size:.75rem;color:var(--tm);}
+.fcp span{color:var(--y);}
+
+/* WA FLOAT */
+.wa{position:fixed;bottom:2rem;right:2rem;z-index:400;display:flex;align-items:center;gap:.65rem;background:#25D366;color:#fff;text-decoration:none;border-radius:50px;padding:.7rem 1.15rem;font-family:var(--fc);font-size:.82rem;font-weight:700;letter-spacing:1px;box-shadow:0 8px 28px rgba(37,211,102,.4);transition:var(--tr);animation:slu .6s 1s ease both;}
+.wa:hover{transform:translateY(-4px) scale(1.05);box-shadow:0 12px 36px rgba(37,211,102,.5);}
+.wa i{font-size:1.15rem;}
+
+/* ANIMATIONS */
+@keyframes fi{from{opacity:0;}to{opacity:1;}}
+@keyframes fiu{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fir{from{opacity:0;transform:translateX(36px);}to{opacity:1;transform:translateX(0);}}
+@keyframes slu{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;}
+.rv.vis{opacity:1;transform:translateY(0);}
+.rv.d1{transition-delay:.1s;}.rv.d2{transition-delay:.2s;}.rv.d3{transition-delay:.3s;}.rv.d4{transition-delay:.4s;}
+
+/* RESPONSIVE */
+@media(max-width:1024px){.hc{grid-template-columns:1fr;}.hv{display:none;}.ni2{grid-template-columns:1fr;gap:2.5rem;}.cti{grid-template-columns:1fr;}.fi{grid-template-columns:1fr 1fr;}.pbi{grid-template-columns:1fr;}.ei{grid-template-columns:1fr;}.sbi{grid-template-columns:1fr 1fr;}.sti{border-right:none;border-bottom:1px solid rgba(0,0,0,.1);}.igg{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:768px){.nm{display:none;}.sec{padding:3.5rem 0;}.pg{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));}.catg{grid-template-columns:repeat(3,1fr);}.fi{grid-template-columns:1fr;}.wa span{display:none;}.wa{padding:.9rem;border-radius:50%;}}
+</style>
+</head>
+<body>
+
+<div id="cr"></div>
+<div id="cf"></div>
+
+<!-- SEARCH OVERLAY -->
+<div class="so" id="so">
+  <div class="sb">
+    <div class="sbh">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" class="si" id="si" placeholder="Buscar suplemento..." autocomplete="off"/>
+      <button class="sc" id="sc"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="sr" id="sr"></div>
+  </div>
+</div>
+
+<!-- CART -->
+<div class="co" id="cov"></div>
+<aside class="cs" id="cs">
+  <div class="ch2">
+    <h2 class="ct">MI <span>CARRITO</span></h2>
+    <button class="cc" id="cclose"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="ci" id="citems">
+    <div class="ce"><i class="fa-solid fa-bag-shopping"></i><p>Tu carrito está vacío</p></div>
+  </div>
+  <div class="cf2" id="cfoot" style="display:none">
+    <div class="cst">
+      <span class="csl">Total del pedido</span>
+      <span class="csa" id="ctot">$0</span>
+    </div>
+    <a href="#" class="bco" id="chkout"><i class="fa-brands fa-whatsapp"></i>PEDIR POR WHATSAPP</a>
+  </div>
+</aside>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="ni">
+    <a href="#home" class="nl">
+      <div class="nli">S</div>
+      <span class="nlt">SUPLEMENTOS <span>SANVI</span></span>
+    </a>
+    <ul class="nm">
+      <li><a href="#productos">Productos</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#envios">Envíos</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <div class="na">
+      <button class="nb" id="sopen" title="Buscar"><i class="fa-solid fa-magnifying-glass"></i></button>
+      <button class="nc" id="copen" title="Carrito">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="nbg" id="cbdg">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hbg"></div>
+  <div class="hbm"></div><div class="hbm2"></div>
+  <div class="hc">
+    <div class="htxt">
+      <div class="htag"><span class="dot2"></span>San Vicente · Buenos Aires</div>
+      <h1 class="ht">
+        <span class="l1">POTENCIA</span><br>
+        <span class="l2">TU</span><br>
+        <span class="l3">RENDIMIENTO</span>
+      </h1>
+      <p class="hs">Los mejores suplementos deportivos en San Vicente. Calidad premium, precios imbatibles y asesoramiento real para alcanzar tus objetivos.</p>
+      <div class="hctas">
+        <a href="#productos" class="bp1"><i class="fa-solid fa-bolt"></i>VER CATÁLOGO</a>
+        <a href="https://www.instagram.com/suplementos.sanvi" target="_blank" class="bp2"><i class="fa-brands fa-instagram"></i>INSTAGRAM</a>
+      </div>
+    </div>
+    <div class="hv">
+      <div class="hbl">SANVI</div>
+      <div class="hps">
+        <a href="#productos" class="hpc"><span class="hci">🥛</span><span class="hcn">Proteínas</span><span class="hcp">desde $38.500</span></a>
+        <a href="#productos" class="hpc"><span class="hci">⚡</span><span class="hcn">Creatinas</span><span class="hcp">desde $15.000</span></a>
+        <a href="#productos" class="hpc ft"><span class="hci">🔥</span><div><span class="hcn">Combos especiales</span><br><span class="hcp">desde $43.000</span></div></a>
+      </div>
+    </div>
+  </div>
+  <div class="hscr"><div class="sline"></div><span>Scroll</span></div>
+</section>
+
+<!-- STATS -->
+<div class="sb2">
+  <div class="sbi">
+    <div class="sti"><i class="fa-solid fa-users stic"></i><div><div class="stn" data-count="958">0</div><div class="stl">Seguidores</div></div></div>
+    <div class="sti"><i class="fa-solid fa-truck stic"></i><div><div class="stn">TODO EL</div><div class="stl">País · Envíos</div></div></div>
+    <div class="sti"><i class="fa-solid fa-shop stic"></i><div><div class="stn">#1</div><div class="stl">En San Vicente</div></div></div>
+    <div class="sti"><i class="fa-solid fa-clock stic"></i><div><div class="stn">LUN–SAB</div><div class="stl">09–13 · 16:30–21</div></div></div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="tk"><div class="tki" id="tki"></div></div>
+
+<!-- CATEGORIES -->
+<section class="catsec" id="categorias">
+  <div class="con">
+    <div class="sh rv">
+      <div class="stag">Categorías</div>
+      <h2 class="sti2">EXPLORÁ <span class="hl">NUESTROS</span><br>PRODUCTOS</h2>
+    </div>
+    <div class="catg">
+      <a href="#productos" class="catc rv d1" data-filter="proteinas"><div class="cati">🥛</div><span class="catn">Proteínas</span><span class="catct">3 productos</span></a>
+      <a href="#productos" class="catc rv d2" data-filter="creatinas"><div class="cati">⚡</div><span class="catn">Creatinas</span><span class="catct">4 productos</span></a>
+      <a href="#productos" class="catc rv d3" data-filter="combos"><div class="cati">🔥</div><span class="catn">Combos</span><span class="catct">3 productos</span></a>
+      <a href="#productos" class="catc rv d4" data-filter="pre-entreno"><div class="cati">💥</div><span class="catn">Pre-Entreno</span><span class="catct">2 productos</span></a>
+      <a href="#productos" class="catc rv" data-filter="vitaminas"><div class="cati">💊</div><span class="catn">Vitaminas</span><span class="catct">2 productos</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="prsec" id="productos">
+  <div class="con">
+    <div class="sh rv">
+      <div class="stag">Catálogo completo</div>
+      <h2 class="sti2">TODOS LOS <span class="hl">PRODUCTOS</span></h2>
+    </div>
+    <div class="pfb">
+      <div class="fps" id="fps">
+        <button class="fp a" data-filter="todos">Todos</button>
+        <button class="fp" data-filter="proteinas">Proteínas</button>
+        <button class="fp" data-filter="creatinas">Creatinas</button>
+        <button class="fp" data-filter="combos">Combos</button>
+        <button class="fp" data-filter="pre-entreno">Pre-Entreno</button>
+        <button class="fp" data-filter="vitaminas">Vitaminas</button>
+      </div>
+      <div class="pss">
+        <span>Ordenar:</span>
+        <select class="ps" id="pss">
+          <option value="default">Destacados</option>
+          <option value="asc">Menor precio</option>
+          <option value="desc">Mayor precio</option>
+        </select>
+      </div>
+    </div>
+    <div class="pg" id="pg"></div>
+  </div>
+</section>
+
+<!-- PROMO -->
+<section class="pbsec">
+  <div class="con pbi">
+    <div class="rv">
+      <div class="stag">Oferta especial</div>
+      <h2 class="pbtit">¡COMBOS<br><span class="y">IMBATIBLES</span><br>TE ESPERAN!</h2>
+      <p class="pbsub">Armamos los mejores combos para que maximices resultados y ahorres más. Proteína + Creatina a precios únicos.</p>
+      <a href="#productos" class="bp1" onclick="setFilter('combos')"><i class="fa-solid fa-tags"></i>VER COMBOS</a>
+    </div>
+    <div class="pbcs rv d2">
+      <div class="pbc"><div class="pbci">🥛</div><div><div class="pbct">Combo One Fit I</div><div class="pbcd">Proteína 1kg + Creatina 200gr — $43.000</div></div></div>
+      <div class="pbc"><div class="pbci">⚡</div><div><div class="pbct">Promo Proteínas</div><div class="pbcd">2x Whey Protein Star 1kg — $38.500 c/u</div></div></div>
+      <div class="pbc"><div class="pbci">🔥</div><div><div class="pbct">¡Más combos!</div><div class="pbcd">Consultá por combos personalizados en el local</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section class="nsec" id="nosotros">
+  <div class="con ni2">
+    <div class="rv" style="position:relative">
+      <div class="nvc">
+        <div class="nlog">SANVI</div>
+        <h3 class="nct">EL PRIMERO<br>EN SAN<br>VICENTE</h3>
+        <p class="ncp">El primer local de suplementos deportivos en San Vicente, Buenos Aires. Nacimos para darle a nuestra ciudad acceso a la nutrición deportiva de calidad.</p>
+        <div class="nstg">
+          <div class="nst"><div class="nstnum" data-count="958">0</div><div class="nstl">Seguidores</div></div>
+          <div class="nst"><div class="nstnum">+200</div><div class="nstl">Clientes</div></div>
+          <div class="nst"><div class="nstnum">#1</div><div class="nstl">En la ciudad</div></div>
+          <div class="nst"><div class="nstnum">24hs</div><div class="nstl">Respuesta</div></div>
+        </div>
+      </div>
+      <div class="nac"><span class="nai">📍</span><span class="nat">LOCAL 5 · SAN VICENTE</span></div>
+    </div>
+    <div class="ntxt rv d2">
+      <div class="stag">Quiénes somos</div>
+      <h2 class="sti2">CALIDAD Y<br><span class="hl">PASIÓN</span><br>POR EL DEPORTE</h2>
+      <p class="nbody">Somos <strong style="color:var(--y)">Suplementos Sanvi</strong>, el primer local especializado en nutrición deportiva de San Vicente. Nacimos con el objetivo de poner al alcance de todos los suplementos de calidad.</p>
+      <p class="nbody">Asesoramiento personalizado, los mejores precios del mercado y envíos a todo el país. Tu progreso es nuestra razón de ser.</p>
+      <div class="nvals">
+        <div class="nval"><i class="fa-solid fa-medal"></i><span class="nvalt">Productos 100% originales y certificados</span></div>
+        <div class="nval"><i class="fa-solid fa-comments"></i><span class="nvalt">Asesoramiento gratuito y personalizado</span></div>
+        <div class="nval"><i class="fa-solid fa-truck-fast"></i><span class="nvalt">Envíos rápidos a todo el país</span></div>
+        <div class="nval"><i class="fa-solid fa-tag"></i><span class="nvalt">Los mejores precios del mercado</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENVÍOS -->
+<section class="esec" id="envios">
+  <div class="con ei">
+    <div class="rv">
+      <h2 class="etit">ENVÍOS A<br>TODO EL<br>PAÍS 🚀</h2>
+      <p class="esub">Llevamos tus suplementos a cualquier punto del país</p>
+      <div class="eig">
+        <div class="eic"><div class="eii">📦</div><div class="eit">OCA / Correo</div><div class="eid">Enviamos por OCA y Correo Argentino a todo el país</div></div>
+        <div class="eic"><div class="eii">🏍️</div><div class="eit">Retiro en local</div><div class="eid">Lun a Sáb en Av. 25 de Mayo 78, Local 5</div></div>
+        <div class="eic"><div class="eii">💬</div><div class="eit">Coordiná envío</div><div class="eid">Contactanos por WhatsApp o Instagram</div></div>
+        <div class="eic"><div class="eii">🛡️</div><div class="eit">Paquete seguro</div><div class="eid">Todos los pedidos embalados con cuidado</div></div>
+      </div>
+    </div>
+    <div class="ev rv d2"><div class="ebi">🚀</div></div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="ctsec" id="contacto">
+  <div class="con cti">
+    <div class="rv">
+      <div class="stag">Contacto</div>
+      <h2 class="sti2" style="margin-bottom:1.75rem">ENCONTRÁ<br><span class="hl">NUESTRO</span><br>LOCAL</h2>
+      <div class="ctcds">
+        <a href="https://maps.google.com/?q=Av.+25+de+Mayo+78+San+Vicente+Buenos+Aires" target="_blank" class="ctcd"><div class="ctcdi"><i class="fa-solid fa-location-dot"></i></div><div><div class="ctcdl">Dirección</div><div class="ctcdv">Av. 25 de Mayo 78, Local 5</div></div></a>
+        <a href="https://wa.me/5491100000000?text=Hola!%20Quiero%20consultar%20sobre%20sus%20productos" target="_blank" class="ctcd"><div class="ctcdi"><i class="fa-brands fa-whatsapp"></i></div><div><div class="ctcdl">WhatsApp</div><div class="ctcdv">Consultá por aquí</div></div></a>
+        <a href="https://www.instagram.com/suplementos.sanvi" target="_blank" class="ctcd"><div class="ctcdi"><i class="fa-brands fa-instagram"></i></div><div><div class="ctcdl">Instagram</div><div class="ctcdv">@suplementos.sanvi</div></div></a>
+      </div>
+      <div class="horg">
+        <div class="hor"><div class="hord">Lun – Sáb (mañana)</div><div class="hort">09:00 – 13:00</div></div>
+        <div class="hor"><div class="hord">Lun – Sáb (tarde)</div><div class="hort">16:30 – 21:00</div></div>
+        <div class="hor"><div class="hord">Domingo</div><div class="hort" style="color:var(--tm)">Cerrado</div></div>
+        <div class="hor"><div class="hord">Envíos online</div><div class="hort">Todos los días</div></div>
+      </div>
+    </div>
+    <div class="rv d2">
+      <div class="mp">
+        <div class="mpi">
+          <div class="mpp">📍</div>
+          <div class="mpa">AV. 25 DE MAYO 78</div>
+          <div class="mpc">Local 5 · San Vicente · Buenos Aires</div>
+          <a href="https://maps.google.com/?q=Av.+25+de+Mayo+78+San+Vicente+Buenos+Aires" target="_blank" class="bmaps"><i class="fa-solid fa-map-location-dot"></i>ABRIR EN MAPS</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="igsec">
+  <div class="con">
+    <div class="stag" style="justify-content:center;margin-bottom:.4rem">Instagram</div>
+    <h2 class="sti2">SEGUINOS EN <span class="hl">INSTAGRAM</span></h2>
+    <a href="https://www.instagram.com/suplementos.sanvi" target="_blank" class="igh"><i class="fa-brands fa-instagram"></i>@suplementos.sanvi</a>
+    <div class="igg">
+      <div class="igp">💪</div><div class="igp">🥛</div><div class="igp">⚡</div><div class="igp">🏋️</div><div class="igp">🔥</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="con">
+    <div class="fi">
+      <div>
+        <a href="#home" class="fl"><div class="fli">S</div><span class="flt">SUPLEMENTOS <span>SANVI</span></span></a>
+        <p class="ftag">El primer local de suplementos deportivos en San Vicente. Calidad, asesoramiento y los mejores precios.</p>
+        <div class="fsoc">
+          <a href="https://www.instagram.com/suplementos.sanvi" class="fsl" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://wa.me/5491100000000" class="fsl" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="https://www.tiktok.com/@suplementos.sanvi" class="fsl" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+      <div><div class="fct">Productos</div><ul class="fls"><li><a href="#productos">Proteínas</a></li><li><a href="#productos">Creatinas</a></li><li><a href="#productos">Combos</a></li><li><a href="#productos">Pre-Entreno</a></li><li><a href="#productos">Vitaminas</a></li></ul></div>
+      <div><div class="fct">Información</div><ul class="fls"><li><a href="#nosotros">Quiénes somos</a></li><li><a href="#envios">Envíos</a></li><li><a href="#contacto">Contacto</a></li><li><a href="#contacto">Horarios</a></li></ul></div>
+      <div><div class="fct">Local</div><ul class="fls"><li><a href="#">Av. 25 de Mayo 78</a></li><li><a href="#">Local 5</a></li><li><a href="#">San Vicente, BA</a></li><li><a href="#">Lun–Sáb: 9–13 / 16:30–21</a></li></ul></div>
+    </div>
+    <div class="fb">
+      <p class="fcp">© 2025 <span>Suplementos Sanvi</span>. Todos los derechos reservados.</p>
+      <p class="fcp">San Vicente, Buenos Aires 🇦🇷</p>
+    </div>
+  </div>
+</footer>
+
+<!-- WA -->
+<a href="https://wa.me/5491100000000?text=Hola!%20Vi%20su%20p%C3%A1gina%20y%20quiero%20consultar%20sobre%20sus%20productos%20%F0%9F%92%AA" target="_blank" class="wa"><i class="fa-brands fa-whatsapp"></i><span>Consultá aquí</span></a>
+
+<script>
+// DATA
+const prods=[
+  {id:1,name:"Whey Protein Star 1kg",cat:"proteinas",price:38500,em:"🥛",badge:"bh",bt:"Más vendido",desc:"Proteína de suero de alta calidad. 24g de proteína por porción.",vars:["Chocolate","Vainilla","Frutilla"],bg:"PROTEIN"},
+  {id:2,name:"Proteína One Fit 1kg",cat:"proteinas",price:38500,em:"🥤",badge:"bn",bt:"Nuevo",desc:"Fórmula avanzada. Máxima recuperación muscular post-entreno.",vars:["Chocolate","Dulce de Leche"],bg:"PROTEIN"},
+  {id:3,name:"ISO Whey Zero 1kg",cat:"proteinas",price:52000,em:"💎",badge:"bl2",bt:"Premium",desc:"Proteína isolada sin lactosa. Pureza máxima para resultados elite.",vars:["Chocolate","Vainilla","Natural"],bg:"ISO"},
+  {id:4,name:"Creatina Star Doypack 300gr",cat:"creatinas",price:26500,em:"⚡",badge:"bh",bt:"Oferta",desc:"Creatina Monohidratada ultramicronizada. 100% pura. 60 porciones.",vars:["Sin Sabor","Frutos Rojos"],bg:"CREATINE"},
+  {id:5,name:"Creatina One Fit 200gr",cat:"creatinas",price:15000,em:"💪",badge:null,bt:null,desc:"Creatina Monohidratada de alta pureza. Ideal para comenzar.",vars:["Sin Sabor"],bg:"CREATINE"},
+  {id:6,name:"Creatina Star 300gr",cat:"creatinas",price:22500,em:"⚡",badge:null,bt:null,desc:"Creatina Monohidratada micronizada. Fuerza y rendimiento.",vars:["Sin Sabor"],bg:"CREATINE"},
+  {id:7,name:"Creatina HCL 120 caps",cat:"creatinas",price:28000,em:"💊",badge:"bn",bt:"Nuevo",desc:"Creatina HCL en cápsulas. Mayor absorción, sin retención hídrica.",vars:["120 cápsulas"],bg:"CREATINE"},
+  {id:8,name:"Combo One Fit I",cat:"combos",price:43000,em:"🔥",badge:"bpr",bt:"Combo",desc:"Proteína One Fit 1kg + Creatina One Fit 200gr. El combo perfecto.",vars:["Chocolate + Sin Sabor","Vainilla + Sin Sabor"],bg:"COMBO"},
+  {id:9,name:"Promo 2 Proteínas Star",cat:"combos",price:77000,em:"💥",badge:"bpr",bt:"Promo",desc:"2 Whey Protein Star 1kg al mejor precio. Stockeate y ahorrá.",vars:["A elección","Mix sabores"],bg:"PROMO"},
+  {id:10,name:"Combo Elite",cat:"combos",price:85000,em:"👑",badge:"bl2",bt:"Premium",desc:"ISO Whey + Creatina HCL + Pre-Entreno. Para los que van en serio.",vars:["A elección"],bg:"ELITE"},
+  {id:11,name:"Pre-Workout Star",cat:"pre-entreno",price:25000,em:"💥",badge:"bn",bt:"Nuevo",desc:"Pre-entreno explosivo. Energía, foco y pump máximo garantizado.",vars:["Frutas Tropicales","Sandía","Uva"],bg:"PRE-WO"},
+  {id:12,name:"Cafeína + Beta-Alanina",cat:"pre-entreno",price:18000,em:"☕",badge:null,bt:null,desc:"Stack energético natural. Foco y resistencia para tus entrenamientos.",vars:["60 cápsulas"],bg:"ENERGY"},
+  {id:13,name:"Omega 3 + Vitamina D",cat:"vitaminas",price:12000,em:"🌟",badge:null,bt:null,desc:"Salud articular y cardiovascular. Fundamental para el deportista.",vars:["90 cápsulas"],bg:"OMEGA"},
+  {id:14,name:"ZMA – Zinc Mag Vit B6",cat:"vitaminas",price:14500,em:"💊",badge:null,bt:null,desc:"Recuperación muscular y descanso optimizado. Fórmula ZMA.",vars:["60 cápsulas"],bg:"ZMA"},
+];
+const catLabels={proteinas:"Proteínas",creatinas:"Creatinas",combos:"Combos","pre-entreno":"Pre-Entreno",vitaminas:"Vitaminas"};
+
+// CURSOR
+const cr=document.getElementById('cr'),cf=document.getElementById('cf');
+let mx=0,my=0,fx=0,fy=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cr.style.left=mx+'px';cr.style.top=my+'px';});
+(function loop(){fx+=(mx-fx)*.13;fy+=(my-fy)*.13;cf.style.left=fx+'px';cf.style.top=fy+'px';requestAnimationFrame(loop);})();
+function addHover(el){el.addEventListener('mouseenter',()=>{cr.classList.add('ch');cf.classList.add('ch');});el.addEventListener('mouseleave',()=>{cr.classList.remove('ch');cf.classList.remove('ch');});}
+document.querySelectorAll('a,button,.catc,.hpc').forEach(addHover);
+
+// NAV SCROLL
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('s',scrollY>50));
+
+// TICKER
+const tis=["⚡ Proteínas Premium","🥛 Creatina Monohidratada","🔥 Combos Especiales","📦 Envíos a todo el país","💪 Pre-Entreno","🏋️ Local en San Vicente","⭐ Mejores precios","🚀 Resultados garantizados","💊 Vitaminas & Suplementos"];
+const tki=document.getElementById('tki');
+tki.innerHTML=[...tis,...tis].map(t=>`<span class="tkit">${t} <span class="dy">✦</span></span>`).join('');
+
+// FORMAT PRICE
+const fp=p=>'$'+p.toLocaleString('es-AR');
+
+// RENDER PRODUCTS
+let curF='todos',curS='default';
+function render(f=curF,s=curS){
+  const g=document.getElementById('pg');
+  let arr=f==='todos'?[...prods]:prods.filter(p=>p.cat===f);
+  if(s==='asc')arr.sort((a,b)=>a.price-b.price);
+  else if(s==='desc')arr.sort((a,b)=>b.price-a.price);
+  if(!arr.length){g.innerHTML='<div class="np">No se encontraron productos en esta categoría.</div>';return;}
+  g.innerHTML=arr.map(p=>`
+    <div class="pc" onclick="openMod(${p.id})">
+      ${p.badge?`<span class="pbdg ${p.badge}">${p.bt}</span>`:''}
+      <div class="pic"><span class="pbgt">${p.bg}</span><span class="pem">${p.em}</span></div>
+      <div class="pnf">
+        <div class="pcat">${catLabels[p.cat]}</div>
+        <div class="pname">${p.name}</div>
+        <div class="pdesc">${p.desc}</div>
+        <div class="pvars">${p.vars.map((v,i)=>`<span class="pv${i===0?' a':''}" onclick="event.stopPropagation();this.closest('.pvars').querySelectorAll('.pv').forEach(x=>x.classList.remove('a'));this.classList.add('a')">${v}</span>`).join('')}</div>
+        <div class="pfoot">
+          <span class="pprice">${fp(p.price)}</span>
+          <button class="badd" onclick="event.stopPropagation();addCart(${p.id})"><i class="fa-solid fa-plus"></i>AGREGAR</button>
+        </div>
+      </div>
+    </div>`).join('');
+  g.querySelectorAll('.pc,.badd').forEach(addHover);
+}
+
+// FILTER
+document.getElementById('fps').addEventListener('click',e=>{
+  const b=e.target.closest('.fp');if(!b)return;
+  document.querySelectorAll('.fp').forEach(x=>x.classList.remove('a'));b.classList.add('a');
+  curF=b.dataset.filter;render();
+});
+document.getElementById('pss').addEventListener('change',e=>{curS=e.target.value;render();});
+document.querySelectorAll('.catc').forEach(c=>{
+  c.addEventListener('click',e=>{
+    e.preventDefault();const f=c.dataset.filter;
+    document.querySelectorAll('.fp').forEach(x=>x.classList.toggle('a',x.dataset.filter===f));
+    curF=f;render();
+    document.getElementById('productos').scrollIntoView({behavior:'smooth'});
+  });
+});
+window.setFilter=function(f){
+  document.querySelectorAll('.fp').forEach(x=>x.classList.toggle('a',x.dataset.filter===f));
+  curF=f;render();
+};
+
+// CART
+let cart=[];
+function addCart(id){
+  const p=prods.find(x=>x.id===id);
+  const ex=cart.find(x=>x.id===id);
+  if(ex){ex.qty++;} else{
+    const cards=document.querySelectorAll('.pc');
+    let sv=p.vars[0];
+    cards.forEach(card=>{
+      const nm=card.querySelector('.pname');
+      if(nm&&nm.textContent===p.name){const av=card.querySelector('.pv.a');if(av)sv=av.textContent;}
+    });
+    cart.push({...p,qty:1,sv});
+  }
+  updCart();openCart();
+}
+function rmCart(id){cart=cart.filter(x=>x.id!==id);updCart();}
+function chQty(id,d){const i=cart.find(x=>x.id===id);if(!i)return;i.qty+=d;if(i.qty<=0)rmCart(id);else updCart();}
+function updCart(){
+  const ci=document.getElementById('citems'),cf2=document.getElementById('cfoot'),cbdg=document.getElementById('cbdg'),ctot=document.getElementById('ctot');
+  const tot=cart.reduce((s,i)=>s+i.qty,0),totP=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  cbdg.textContent=tot;cbdg.classList.toggle('v',tot>0);
+  if(!cart.length){ci.innerHTML='<div class="ce"><i class="fa-solid fa-bag-shopping"></i><p>Tu carrito está vacío</p></div>';cf2.style.display='none';return;}
+  cf2.style.display='block';ctot.textContent=fp(totP);
+  ci.innerHTML=cart.map(i=>`
+    <div class="cit">
+      <div class="cii">${i.em}</div>
+      <div style="flex:1">
+        <div class="cin">${i.name}</div>
+        <div class="civ">${i.sv}</div>
+        <div class="cip">${fp(i.price)}</div>
+        <div class="cic">
+          <button class="qb" onclick="chQty(${i.id},-1)"><i class="fa-solid fa-minus"></i></button>
+          <span class="qd">${i.qty}</span>
+          <button class="qb" onclick="chQty(${i.id},1)"><i class="fa-solid fa-plus"></i></button>
+        </div>
+      </div>
+      <button class="cir" onclick="rmCart(${i.id})"><i class="fa-solid fa-trash"></i></button>
+    </div>`).join('');
+  let msg='¡Hola Suplementos Sanvi! 👋 Quiero hacer el siguiente pedido:\n\n';
+  cart.forEach(i=>{msg+=`• ${i.name} (${i.sv}) x${i.qty} — ${fp(i.price*i.qty)}\n`;});
+  msg+=`\n*TOTAL: ${fp(totP)}*\n\n¿Cuál sería el costo del envío?`;
+  document.getElementById('chkout').href=`https://wa.me/5491100000000?text=${encodeURIComponent(msg)}`;
+}
+function openCart(){document.getElementById('cs').classList.add('o');document.getElementById('cov').classList.add('o');document.body.style.overflow='hidden';}
+function closeCart(){document.getElementById('cs').classList.remove('o');document.getElementById('cov').classList.remove('o');document.body.style.overflow='';}
+document.getElementById('copen').addEventListener('click',openCart);
+document.getElementById('cclose').addEventListener('click',closeCart);
+document.getElementById('cov').addEventListener('click',closeCart);
+
+// SEARCH
+function openSearch(){document.getElementById('so').classList.add('o');document.body.style.overflow='hidden';setTimeout(()=>document.getElementById('si').focus(),80);}
+function closeSearch(){document.getElementById('so').classList.remove('o');document.body.style.overflow='';document.getElementById('si').value='';document.getElementById('sr').innerHTML='';}
+document.getElementById('sopen').addEventListener('click',openSearch);
+document.getElementById('sc').addEventListener('click',closeSearch);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSearch();closeCart();}});
+document.getElementById('si').addEventListener('input',e=>{
+  const q=e.target.value.toLowerCase().trim(),sr=document.getElementById('sr');
+  if(!q){sr.innerHTML='';return;}
+  const m=prods.filter(p=>p.name.toLowerCase().includes(q)||p.cat.includes(q)||p.desc.toLowerCase().includes(q));
+  if(!m.length){sr.innerHTML='<div style="color:var(--tm);font-family:var(--fc);letter-spacing:1px;grid-column:1/-1;text-align:center;padding:2rem">Sin resultados</div>';return;}
+  sr.innerHTML=m.map(p=>`
+    <div class="pc" style="cursor:pointer" onclick="closeSearch();addCart(${p.id})">
+      <div class="pic" style="height:100px"><span class="pem">${p.em}</span></div>
+      <div class="pnf"><div class="pname" style="font-size:.82rem">${p.name}</div><div class="pprice" style="font-size:1rem;margin-top:.4rem">${fp(p.price)}</div></div>
+    </div>`).join('');
+});
+
+// PRODUCT MODAL (simple scroll)
+window.openMod=function(id){
+  document.getElementById('productos').scrollIntoView({behavior:'smooth'});
+};
+
+// REVEAL
+const ro=new IntersectionObserver(ents=>{ents.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});},{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
+
+// COUNTERS
+function animNum(el){
+  const t=parseInt(el.dataset.count);if(!t)return;
+  let n=0;const spd=1600,inc=t/(spd/16);
+  const tmr=setInterval(()=>{n+=inc;if(n>=t){el.textContent=t.toLocaleString('es-AR');clearInterval(tmr);}else{el.textContent=Math.floor(n).toLocaleString('es-AR');}},16);
+}
+const co2=new IntersectionObserver(ents=>{ents.forEach(e=>{if(e.isIntersecting&&!e.target.dataset.done){e.target.dataset.done='1';animNum(e.target);}});},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>co2.observe(el));
+
+// SMOOTH NAV
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const h=a.getAttribute('href');if(h==='#')return;
+    const t=document.querySelector(h);
+    if(t){e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+scrollY-76,behavior:'smooth'});}
+  });
+});
+
+// INIT
+render();
+</script>
+</body>
+</html>

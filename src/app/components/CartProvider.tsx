@@ -1,0 +1,112 @@
+'use client'
+
+import { createContext, useContext, useState, useMemo, useCallback, type ReactNode } from 'react'
+import { formatPrice } from '@/lib/catalog'
+
+export type CartItem = {
+  cartKey: string       // `${producto_id}_${variante_id || ''}` — clave única por variante
+  id: string
+  variante_id?: string
+  nombre: string
+  sabor?: string
+  precio: number
+  imagen_url: string | null
+  categoriaSlug: string
+  qty: number
+}
+
+type MinProduct = {
+  id: string
+  nombre: string
+  precio: number
+  precio_oferta: number | null
+  imagen_url: string | null
+  categoria?: { slug: string }
+}
+
+type VarianteInfo = {
+  id: string
+  sabor: string
+  precio_especial: number | null
+}
+
+type CartContextType = {
+  cart: CartItem[]
+  cartCount: number
+  cartTotal: number
+  cartOpen: boolean
+  setCartOpen: (v: boolean) => void
+  addToCart: (p: MinProduct, variante?: VarianteInfo) => void
+  removeFromCart: (cartKey: string) => void
+  changeQty: (cartKey: string, delta: number) => void
+  whatsappHref: string
+}
+
+const CartContext = createContext<CartContextType | null>(null)
+
+export function useCart() {
+  const ctx = useContext(CartContext)
+  if (!ctx) throw new Error('useCart must be inside CartProvider')
+  return ctx
+}
+
+export function CartProvider({ children }: { children: ReactNode }) {
+  const [cart, setCart] = useState<CartItem[]>([])
+  const [cartOpen, setCartOpen] = useState(false)
+
+  const addToCart = useCallback((p: MinProduct, variante?: VarianteInfo) => {
+    const cartKey = `${p.id}_${variante?.id ?? ''}`
+    setCart(prev => {
+      const ex = prev.find(i => i.cartKey === cartKey)
+      if (ex) return prev.map(i => i.cartKey === cartKey ? { ...i, qty: i.qty + 1 } : i)
+      return [...prev, {
+        cartKey,
+        id: p.id,
+        variante_id: variante?.id,
+        nombre: p.nombre,
+        sabor: variante?.sabor,
+        precio: variante?.precio_especial ?? p.precio_oferta ?? p.precio,
+        imagen_url: p.imagen_url,
+        categoriaSlug: p.categoria?.slug ?? '',
+        qty: 1,
+      }]
+    })
+    setCartOpen(true)
+  }, [])
+
+  const removeFromCart = useCallback((cartKey: string) => {
+    setCart(prev => prev.filter(i => i.cartKey !== cartKey))
+  }, [])
+
+  const changeQty = useCallback((cartKey: string, delta: number) => {
+    setCart(prev => {
+      const item = prev.find(i => i.cartKey === cartKey)
+      if (!item) return prev
+      if (item.qty + delta <= 0) return prev.filter(i => i.cartKey !== cartKey)
+      return prev.map(i => i.cartKey === cartKey ? { ...i, qty: i.qty + delta } : i)
+    })
+  }, [])
+
+  const cartTotal = cart.reduce((s, i) => s + i.precio * i.qty, 0)
+  const cartCount = cart.reduce((s, i) => s + i.qty, 0)
+
+  const whatsappHref = useMemo(() => {
+    if (!cart.length) return '#'
+    let msg = '¡Hola Suplementos Sanvi! 👋 Quiero hacer el siguiente pedido:\n\n'
+    cart.forEach(i => {
+      const label = i.sabor ? `${i.nombre} (${i.sabor})` : i.nombre
+      msg += `• ${label} x${i.qty} — ${formatPrice(i.precio * i.qty)}\n`
+    })
+    msg += `\n*TOTAL: ${formatPrice(cartTotal)}*\n\n¿Cuál sería el costo del envío?`
+    return `https://wa.me/5491100000000?text=${encodeURIComponent(msg)}`
+  }, [cart, cartTotal])
+
+  return (
+    <CartContext.Provider value={{
+      cart, cartCount, cartTotal, cartOpen, setCartOpen,
+      addToCart, removeFromCart, changeQty, whatsappHref,
+    }}>
+      {children}
+    </CartContext.Provider>
+  )
+}
