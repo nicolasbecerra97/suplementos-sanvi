@@ -143,12 +143,13 @@ export default function ProductosClient({
                   filtered.map(p => {
                     const slug = p.categoria?.slug ?? ''
                     const hasOffer = p.precio_oferta !== null
+                    const cardImg = p.imagen_url ?? p.variantes?.find(v => v.imagen_url)?.imagen_url ?? null
                     return (
                       <Link key={p.id} href={`/productos/${p.id}`} className="pc pc-browse">
                         {hasOffer && <span className="pbdg bh">Oferta</span>}
-                        <div className="pic" style={p.imagen_url ? { background: '#fff' } : undefined}>
-                          {p.imagen_url ? (
-                            <img src={p.imagen_url} alt={p.nombre} className="pic-img" />
+                        <div className="pic" style={cardImg ? { background: '#fff' } : undefined}>
+                          {cardImg ? (
+                            <img src={cardImg} alt={p.nombre} className="pic-img" />
                           ) : (
                             <>
                               <span className="pbgt">{getCatBgText(slug)}</span>

@@ -33,6 +33,7 @@ export type Producto = {
   ingredientes: string | null
   peso_neto: string | null
   sabores: string[] | null
+  variantes?: Pick<ProductoVariante, 'id' | 'sabor' | 'stock' | 'imagen_url' | 'activo'>[]
 }
 
 export type ProductoVariante = {

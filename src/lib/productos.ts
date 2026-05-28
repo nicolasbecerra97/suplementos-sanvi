@@ -1,7 +1,7 @@
 import { supabase } from '@/lib/supabase'
 import type { Categoria, Marca, Producto, ProductoVariante } from '@/types/database'
 
-const PRODUCTO_SELECT = '*, categoria:categorias(id, nombre, slug), marca:marcas(id, nombre, slug)'
+const PRODUCTO_SELECT = '*, categoria:categorias(id, nombre, slug), marca:marcas(id, nombre, slug), variantes:producto_variantes(id, sabor, stock, imagen_url, activo)'
 
 export async function getProductos(limit?: number): Promise<Producto[]> {
   let query = supabase
