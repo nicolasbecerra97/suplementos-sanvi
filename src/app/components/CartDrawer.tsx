@@ -43,7 +43,15 @@ export default function CartDrawer() {
                   className="cit-link"
                   onClick={() => setCartOpen(false)}
                 >
-                  <div className="cii">{CAT_EMOJIS[item.categoriaSlug] ?? '💊'}</div>
+                  <div className="cii">
+                    {item.imagen_url ? (
+                      <div className="cii-img">
+                        <img src={item.imagen_url} alt={item.nombre} />
+                      </div>
+                    ) : (
+                      <div className="cii-emoji">{CAT_EMOJIS[item.categoriaSlug] ?? '💊'}</div>
+                    )}
+                  </div>
                   <div className="cit-meta">
                     <div className="cin">{item.nombre}</div>
                     {item.sabor && <div className="cin-sabor">{item.sabor}</div>}
