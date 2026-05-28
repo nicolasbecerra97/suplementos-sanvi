@@ -80,8 +80,20 @@ export default function ProductoForm({
 
   // UI state
   const [saving, setSaving] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-  const [success, setSuccess] = useState<string | null>(null)
+
+  // Toast
+  type Toast = { type: 'success' | 'error'; msg: string; hide: boolean }
+  const [toast, setToast] = useState<Toast | null>(null)
+  const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  const showToast = (type: 'success' | 'error', msg: string) => {
+    if (toastTimer.current) clearTimeout(toastTimer.current)
+    setToast({ type, msg, hide: false })
+    toastTimer.current = setTimeout(() => {
+      setToast(t => t ? { ...t, hide: true } : null)
+      setTimeout(() => setToast(null), 400)
+    }, 3000)
+  }
 
   // --- Tags helpers ---
   const addTag = (list: string[], setter: (v: string[]) => void, value: string) => {
@@ -143,13 +155,11 @@ export default function ProductoForm({
 
   // --- Save ---
   const handleSave = async () => {
-    if (!nombre.trim()) { setError('El nombre es obligatorio.'); return }
-    if (!precio || isNaN(Number(precio))) { setError('El precio debe ser un número válido.'); return }
-    if (!categoriaId) { setError('Seleccioná una categoría.'); return }
+    if (!nombre.trim()) { showToast('error', 'El nombre es obligatorio.'); return }
+    if (!precio || isNaN(Number(precio))) { showToast('error', 'El precio debe ser un número válido.'); return }
+    if (!categoriaId) { showToast('error', 'Seleccioná una categoría.'); return }
 
     setSaving(true)
-    setError(null)
-    setSuccess(null)
 
     const sb = createSupabaseBrowser()
 
@@ -163,7 +173,7 @@ export default function ProductoForm({
         .upload(path, imageFile, { upsert: true })
 
       if (uploadError) {
-        setError(`Error al subir imagen: ${uploadError.message}`)
+        showToast('error', `Error al subir imagen: ${uploadError.message}`)
         setSaving(false)
         return
       }
@@ -200,7 +210,7 @@ export default function ProductoForm({
         .single()
 
       if (insertError || !data) {
-        setError(`Error al crear: ${insertError?.message}`)
+        showToast('error', `Error al crear: ${insertError?.message}`)
         setSaving(false)
         return
       }
@@ -212,7 +222,7 @@ export default function ProductoForm({
         .eq('id', productoId)
 
       if (updateError) {
-        setError(`Error al guardar: ${updateError.message}`)
+        showToast('error', `Error al guardar: ${updateError.message}`)
         setSaving(false)
         return
       }
@@ -258,7 +268,7 @@ export default function ProductoForm({
       }
     }
 
-    setSuccess(producto ? '¡Producto actualizado!' : '¡Producto creado!')
+    showToast('success', producto ? 'Producto actualizado correctamente' : '¡Producto creado!')
     setSaving(false)
 
     if (!producto) {
@@ -271,14 +281,10 @@ export default function ProductoForm({
 
   return (
     <div style={{ maxWidth: 900 }}>
-      {error && (
-        <div className="adm-alert adm-alert-error" style={{ marginBottom: '1.5rem' }}>
-          <i className="fa-solid fa-circle-exclamation" />{error}
-        </div>
-      )}
-      {success && (
-        <div className="adm-alert adm-alert-success" style={{ marginBottom: '1.5rem' }}>
-          <i className="fa-solid fa-circle-check" />{success}
+      {toast && (
+        <div className={`adm-toast adm-toast-${toast.type}${toast.hide ? ' hide' : ''}`}>
+          <i className={`adm-toast-icon fa-solid ${toast.type === 'success' ? 'fa-circle-check' : 'fa-circle-exclamation'}`} />
+          <span className="adm-toast-msg">{toast.msg}</span>
         </div>
       )}
 

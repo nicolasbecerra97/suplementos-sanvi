@@ -146,7 +146,7 @@ export default function ProductosClient({
                     return (
                       <Link key={p.id} href={`/productos/${p.id}`} className="pc pc-browse">
                         {hasOffer && <span className="pbdg bh">Oferta</span>}
-                        <div className="pic">
+                        <div className="pic" style={p.imagen_url ? { background: '#fff' } : undefined}>
                           {p.imagen_url ? (
                             <img src={p.imagen_url} alt={p.nombre} className="pic-img" />
                           ) : (

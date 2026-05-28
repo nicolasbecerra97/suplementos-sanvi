@@ -351,7 +351,7 @@ export default function HomePage({
                 return (
                   <div key={p.id} className="pc" onClick={() => router.push(`/productos/${p.id}`)}>
                     {hasOffer && <span className="pbdg bh">Oferta</span>}
-                    <div className="pic">
+                    <div className="pic" style={p.imagen_url ? { background: '#fff' } : undefined}>
                       {p.imagen_url ? (
                         <img src={p.imagen_url} alt={p.nombre} className="pic-img" />
                       ) : (

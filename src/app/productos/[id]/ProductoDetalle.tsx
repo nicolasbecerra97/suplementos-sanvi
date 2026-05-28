@@ -76,7 +76,7 @@ export default function ProductoDetalle({
           <div className="det-grid">
             {/* Left — visual */}
             <div className="det-img">
-              <div className="det-img-box">
+              <div className="det-img-box" style={(varianteSel?.imagen_url ?? producto.imagen_url) ? { background: '#fff' } : undefined}>
                 {(varianteSel?.imagen_url ?? producto.imagen_url) ? (
                   <img src={varianteSel?.imagen_url ?? producto.imagen_url!} alt={producto.nombre} className="det-img-real" />
                 ) : (
@@ -284,7 +284,7 @@ export default function ProductoDetalle({
                   const rSlug = p.categoria?.slug ?? ''
                   return (
                     <Link key={p.id} href={`/productos/${p.id}`} className="pc det-rel-card">
-                      <div className="pic">
+                      <div className="pic" style={p.imagen_url ? { background: '#fff' } : undefined}>
                         {p.imagen_url ? (
                           <img src={p.imagen_url} alt={p.nombre} className="pic-img" />
                         ) : (
