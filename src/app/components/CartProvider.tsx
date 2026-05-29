@@ -22,6 +22,7 @@ type MinProduct = {
   precio_oferta: number | null
   imagen_url: string | null
   categoria?: { slug: string }
+  variantes?: { imagen_url: string | null }[]
 }
 
 type VarianteInfo = {

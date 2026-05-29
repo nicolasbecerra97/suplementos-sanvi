@@ -6,8 +6,10 @@ import Cursor from './components/Cursor'
 
 export const metadata: Metadata = {
   title: 'Suplementos Sanvi | San Vicente',
-  description: 'Los mejores suplementos deportivos en San Vicente. Calidad premium, precios imbatibles y asesoramiento real para alcanzar tus objetivos.',
-  icons: { icon: '/logo.jpeg' },
+  description: 'Los mejores suplementos deportivos en San Vicente, Buenos Aires.',
+  icons: {
+    icon: '/logoPNG.png',
+  },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
