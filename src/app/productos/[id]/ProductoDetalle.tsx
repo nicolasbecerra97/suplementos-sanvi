@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import type { Producto, ProductoVariante } from '@/types/database'
+import type { ComboItem, Producto, ProductoVariante } from '@/types/database'
 import { useCart } from '../../components/CartProvider'
 import SiteNav from '../../components/SiteNav'
 import { CAT_EMOJIS, CAT_LABELS, getCatBgText, formatPrice } from '@/lib/catalog'
@@ -11,10 +11,12 @@ export default function ProductoDetalle({
   producto,
   relacionados,
   variantes,
+  comboItems,
 }: {
   producto: Producto
   relacionados: Producto[]
   variantes: ProductoVariante[]
+  comboItems: ComboItem[]
 }) {
   const { addToCart } = useCart()
   const [qty, setQty] = useState(1)
@@ -52,6 +54,12 @@ export default function ProductoDetalle({
     `\n\n¿Tienen stock disponible?`
   const whatsappHref = `https://wa.me/5491144078728?text=${encodeURIComponent(whatsappMsg)}`
 
+  // Combo calculations (only relevant when comboItems is populated)
+  const valorIndividual = comboItems.reduce((sum, item) =>
+    sum + (item.producto?.precio ?? 0) * item.cantidad, 0)
+  const precioCombo = producto.precio_oferta ?? producto.precio
+  const ahorro = valorIndividual - precioCombo
+
   const handleAdd = () => {
     if (sinStock) return
     const variante = varianteSel
@@ -74,7 +82,7 @@ export default function ProductoDetalle({
 
           {/* Main grid */}
           <div className="det-grid">
-            {/* Left — visual */}
+            {/* Left — visual + combo contents */}
             <div className="det-img">
               <div className="det-img-box" style={(varianteSel?.imagen_url ?? producto.imagen_url) ? { background: '#fff' } : undefined}>
                 {(varianteSel?.imagen_url ?? producto.imagen_url) ? (
@@ -88,6 +96,51 @@ export default function ProductoDetalle({
               </div>
               {producto.precio_oferta && (
                 <span className="pbdg bh det-offer-badge">Oferta</span>
+              )}
+
+              {/* Combo contents — below image, same width */}
+              {comboItems.length > 0 && (
+                <div className="det-combo-section">
+                  <div className="det-combo-title">QUÉ INCLUYE ESTE COMBO</div>
+                  <div className="det-combo-list">
+                    {comboItems.map(item => (
+                      <div key={item.id} className="det-combo-item">
+                        <div className="det-combo-img">
+                          {item.producto?.imagen_url ? (
+                            <img src={item.producto.imagen_url} alt={item.producto?.nombre} />
+                          ) : (
+                            <i className="fa-solid fa-box" style={{ color: 'var(--tm)', fontSize: '1.1rem' }} />
+                          )}
+                        </div>
+                        <div className="det-combo-info">
+                          <div className="det-combo-nombre">
+                            {item.cantidad > 1 && <span className="det-combo-qty">x{item.cantidad} </span>}
+                            {item.producto?.nombre ?? 'Producto'}
+                          </div>
+                          <div className="det-combo-precio">
+                            {formatPrice((item.producto?.precio ?? 0) * item.cantidad)}
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="det-combo-ahorro">
+                    <div className="det-combo-ahorro-row">
+                      <span>Valor individual total</span>
+                      <span className="det-combo-tachado">{formatPrice(valorIndividual)}</span>
+                    </div>
+                    <div className="det-combo-ahorro-row det-combo-ahorro-combo">
+                      <span>Precio combo</span>
+                      <span className="det-combo-precio-final">{formatPrice(precioCombo)}</span>
+                    </div>
+                    {ahorro > 0 && (
+                      <div className="det-combo-ahorro-total">
+                        <i className="fa-solid fa-tag" />
+                        Ahorrás <strong>{formatPrice(ahorro)}</strong>
+                      </div>
+                    )}
+                  </div>
+                </div>
               )}
             </div>
 

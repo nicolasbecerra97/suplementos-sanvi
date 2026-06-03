@@ -1,5 +1,5 @@
 import { supabase } from '@/lib/supabase'
-import type { Categoria, Marca, Producto, ProductoVariante } from '@/types/database'
+import type { Categoria, ComboItem, Marca, Producto, ProductoVariante } from '@/types/database'
 
 const PRODUCTO_SELECT = '*, categoria:categorias(id, nombre, slug), marca:marcas(id, nombre, slug), variantes:producto_variantes(id, sabor, stock, imagen_url, activo)'
 
@@ -63,6 +63,15 @@ export async function getVariantesByProductoId(productoId: string): Promise<Prod
     .eq('activo', true)
   if (error) console.error('[getVariantesByProductoId]', error.message)
   return data || []
+}
+
+export async function getComboItems(comboId: string): Promise<ComboItem[]> {
+  const { data, error } = await supabase
+    .from('combo_items')
+    .select('id, cantidad, producto_id, producto:productos!combo_items_producto_id_fkey(id, nombre, precio, imagen_url)')
+    .eq('combo_id', comboId)
+  if (error) console.error('[getComboItems]', error.message)
+  return (data as unknown as ComboItem[]) || []
 }
 
 export async function getMarcas(): Promise<Marca[]> {

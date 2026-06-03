@@ -7,9 +7,7 @@ import Cursor from './components/Cursor'
 export const metadata: Metadata = {
   title: 'Suplementos Sanvi | San Vicente',
   description: 'Los mejores suplementos deportivos en San Vicente, Buenos Aires.',
-  icons: {
-    icon: '/logoPNG.png',
-  },
+  icons: { icon: '/favicon.ico' },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -26,6 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
         />
+        <script src="https://w.behold.so/widget.js" type="module" />
       </head>
       <body>
         <CartProvider>

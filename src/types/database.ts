@@ -46,6 +46,14 @@ export type ProductoVariante = {
   activo: boolean
 }
 
+export type ComboItem = {
+  id: string
+  combo_id?: string
+  producto_id: string
+  cantidad: number
+  producto?: Producto
+}
+
 export type Pedido = {
   id: string
   nombre_cliente: string

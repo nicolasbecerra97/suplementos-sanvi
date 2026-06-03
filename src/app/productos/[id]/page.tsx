@@ -1,8 +1,8 @@
-import { getProductoById, getProductosPorCategoria, getVariantesByProductoId } from '@/lib/productos'
+import { getProductoById, getProductosPorCategoria, getVariantesByProductoId, getComboItems } from '@/lib/productos'
 import ProductoDetalle from './ProductoDetalle'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import type { ProductoVariante } from '@/types/database'
+import type { ComboItem, ProductoVariante } from '@/types/database'
 
 export async function generateMetadata(
   { params }: { params: Promise<{ id: string }> }
@@ -26,13 +26,16 @@ export default async function ProductoPage({
   try {
     const producto = await getProductoById(id)
 
-    const [relacionados, variantes] = await Promise.allSettled([
+    const esCombo = producto.categoria?.slug === 'combos'
+
+    const [relacionados, variantes, comboItems] = await Promise.allSettled([
       producto.categoria?.slug
         ? getProductosPorCategoria(producto.categoria.slug).then(list =>
             list.filter(p => p.id !== id).slice(0, 4)
           )
         : Promise.resolve([]),
       getVariantesByProductoId(id),
+      esCombo ? getComboItems(id) : Promise.resolve([]),
     ])
 
     console.log(`[ProductoPage] id=${id}`)
@@ -55,6 +58,7 @@ export default async function ProductoPage({
         producto={producto}
         relacionados={relacionados.status === 'fulfilled' ? relacionados.value : []}
         variantes={variantes.status === 'fulfilled' ? variantes.value : [] as ProductoVariante[]}
+        comboItems={comboItems.status === 'fulfilled' ? comboItems.value : [] as ComboItem[]}
       />
     )
   } catch {

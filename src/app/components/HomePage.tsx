@@ -517,9 +517,7 @@ export default function HomePage({
             <i className="fa-brands fa-instagram" />@suplementos.sanvi
           </a>
           <div className="igg">
-            {['💪', '🥛', '⚡', '🏋️', '🔥'].map((em, i) => (
-              <div key={i} className="igp">{em}</div>
-            ))}
+            <behold-widget feed-id="W1xJ3CTs25p5orKfyCPL"></behold-widget>
           </div>
         </div>
       </section>
