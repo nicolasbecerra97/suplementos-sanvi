@@ -349,6 +349,10 @@ export default function HomePage({
                 const slug = p.categoria?.slug ?? ''
                 const hasOffer = p.precio_oferta !== null
                 const cardImg = p.imagen_url
+                const totalStock = (p.variantes?.length ?? 0) > 0
+                  ? (p.variantes?.reduce((s, v) => s + v.stock, 0) ?? 0)
+                  : p.stock
+                const sinStock = totalStock === 0
                 return (
                   <div key={p.id} className="pc" onClick={() => router.push(`/productos/${p.id}`)}>
                     {hasOffer && <span className="pbdg bh">Oferta</span>}
@@ -371,8 +375,12 @@ export default function HomePage({
                         <span className="pprice">
                           {formatPrice(p.precio_oferta ?? p.precio)}
                         </span>
-                        <button className="badd" onClick={e => { e.stopPropagation(); addToCart(p) }}>
-                          <i className="fa-solid fa-plus" />AGREGAR
+                        <button
+                          className="badd"
+                          disabled={sinStock}
+                          onClick={e => { e.stopPropagation(); router.push(`/productos/${p.id}`) }}
+                        >
+                          {sinStock ? 'Sin stock' : <><i className="fa-solid fa-plus" />AGREGAR</>}
                         </button>
                       </div>
                     </div>

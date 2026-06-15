@@ -218,8 +218,9 @@ nav.s{background:rgba(6,6,6,.97);border-bottom-color:rgba(245,196,0,.15);}
 .pprice{font-family:var(--fd);font-size:1.35rem;color:var(--tw);letter-spacing:1px;}
 .pprice-sm{font-size:1rem;margin-top:.4rem;}
 .badd{display:flex;align-items:center;gap:.45rem;padding:.5rem 1.1rem;background:var(--y);color:var(--b0);border:none;border-radius:8px;font-family:var(--fc);font-size:.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:var(--tr);}
-.badd:hover{background:var(--yb);transform:scale(1.05);}
-.badd:active{transform:scale(.97);}
+.badd:hover:not(:disabled){background:var(--yb);transform:scale(1.05);}
+.badd:active:not(:disabled){transform:scale(.97);}
+.badd:disabled{background:var(--b4);color:var(--tm);cursor:not-allowed;opacity:.7;}
 .np{grid-column:1/-1;text-align:center;padding:3.5rem;color:var(--tm);font-family:var(--fc);font-size:1rem;letter-spacing:1px;}
 
 /* PROMO BANNER */

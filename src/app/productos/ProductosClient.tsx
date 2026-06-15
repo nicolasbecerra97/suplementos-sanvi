@@ -2,8 +2,8 @@
 
 import Link from 'next/link'
 import { useState, useMemo } from 'react'
+import { useRouter } from 'next/navigation'
 import type { Producto, Categoria } from '@/types/database'
-import { useCart } from '../components/CartProvider'
 import SiteNav from '../components/SiteNav'
 import { CAT_EMOJIS, CAT_LABELS, getCatBgText, formatPrice } from '@/lib/catalog'
 
@@ -14,7 +14,7 @@ export default function ProductosClient({
   productos: Producto[]
   categorias: Categoria[]
 }) {
-  const { addToCart } = useCart()
+  const router = useRouter()
   const [filter, setFilter] = useState('todos')
   const [sort, setSort] = useState('default')
   const [searchQ, setSearchQ] = useState('')
@@ -144,6 +144,10 @@ export default function ProductosClient({
                     const slug = p.categoria?.slug ?? ''
                     const hasOffer = p.precio_oferta !== null
                     const cardImg = p.imagen_url
+                    const totalStock = (p.variantes?.length ?? 0) > 0
+                      ? (p.variantes?.reduce((s, v) => s + v.stock, 0) ?? 0)
+                      : p.stock
+                    const sinStock = totalStock === 0
                     return (
                       <Link key={p.id} href={`/productos/${p.id}`} className="pc pc-browse">
                         {hasOffer && <span className="pbdg bh">Oferta</span>}
@@ -165,8 +169,12 @@ export default function ProductosClient({
                         </div>
                         <div className="pfoot pc-foot-sep">
                           <span className="pprice">{formatPrice(p.precio_oferta ?? p.precio)}</span>
-                          <button className="badd" onClick={e => { e.preventDefault(); e.stopPropagation(); addToCart(p) }}>
-                            <i className="fa-solid fa-plus" />AGREGAR
+                          <button
+                            className="badd"
+                            disabled={sinStock}
+                            onClick={e => { e.preventDefault(); e.stopPropagation(); router.push(`/productos/${p.id}`) }}
+                          >
+                            {sinStock ? 'Sin stock' : <><i className="fa-solid fa-plus" />AGREGAR</>}
                           </button>
                         </div>
                       </Link>
