@@ -64,7 +64,7 @@ export default function CartDrawer() {
                       <i className="fa-solid fa-minus" />
                     </button>
                     <span className="qd">{item.qty}</span>
-                    <button className="qb" onClick={() => changeQty(item.cartKey, 1)}>
+                    <button className="qb" onClick={() => changeQty(item.cartKey, 1)} disabled={item.qty >= item.stock}>
                       <i className="fa-solid fa-plus" />
                     </button>
                   </div>

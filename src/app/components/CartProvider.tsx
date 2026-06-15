@@ -13,6 +13,7 @@ export type CartItem = {
   imagen_url: string | null
   categoriaSlug: string
   qty: number
+  stock: number
 }
 
 type MinProduct = {
@@ -21,6 +22,7 @@ type MinProduct = {
   precio: number
   precio_oferta: number | null
   imagen_url: string | null
+  stock: number
   categoria?: { slug: string }
   variantes?: { imagen_url: string | null }[]
 }
@@ -29,6 +31,7 @@ type VarianteInfo = {
   id: string
   sabor: string
   precio_especial: number | null
+  stock: number
 }
 
 type CartContextType = {
@@ -57,9 +60,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const addToCart = useCallback((p: MinProduct, variante?: VarianteInfo) => {
     const cartKey = `${p.id}_${variante?.id ?? ''}`
+    const itemStock = variante?.stock ?? p.stock
     setCart(prev => {
       const ex = prev.find(i => i.cartKey === cartKey)
-      if (ex) return prev.map(i => i.cartKey === cartKey ? { ...i, qty: i.qty + 1 } : i)
+      if (ex) {
+        if (ex.qty >= itemStock) return prev
+        return prev.map(i => i.cartKey === cartKey ? { ...i, qty: i.qty + 1 } : i)
+      }
       return [...prev, {
         cartKey,
         id: p.id,
@@ -70,6 +77,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         imagen_url: p.imagen_url,
         categoriaSlug: p.categoria?.slug ?? '',
         qty: 1,
+        stock: itemStock,
       }]
     })
     setCartOpen(true)
@@ -84,6 +92,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       const item = prev.find(i => i.cartKey === cartKey)
       if (!item) return prev
       if (item.qty + delta <= 0) return prev.filter(i => i.cartKey !== cartKey)
+      if (delta > 0 && item.qty >= item.stock) return prev
       return prev.map(i => i.cartKey === cartKey ? { ...i, qty: i.qty + delta } : i)
     })
   }, [])
@@ -93,12 +102,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const whatsappHref = useMemo(() => {
     if (!cart.length) return '#'
-    let msg = '¡Hola Suplementos Sanvi! 👋 Quiero hacer el siguiente pedido:\n\n'
+    let msg = 'Hola! Quiero hacer el siguiente pedido:\n\n'
     cart.forEach(i => {
       const label = i.sabor ? `${i.nombre} (${i.sabor})` : i.nombre
-      msg += `• ${label} x${i.qty} — ${formatPrice(i.precio * i.qty)}\n`
+      msg += `• ${label} x${i.qty} - ${formatPrice(i.precio * i.qty)}\n`
     })
-    msg += `\n*TOTAL: ${formatPrice(cartTotal)}*\n\n¿Cuál sería el costo del envío?`
+    msg += `\nTotal: ${formatPrice(cartTotal)}`
     return `https://wa.me/5491144078728?text=${encodeURIComponent(msg)}`
   }, [cart, cartTotal])
 

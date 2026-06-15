@@ -517,7 +517,9 @@ export default function HomePage({
             <i className="fa-brands fa-instagram" />@suplementos.sanvi
           </a>
           <div className="igg">
-            <behold-widget feed-id="W1xJ3CTs25p5orKfyCPL"></behold-widget>
+            <div className="instagram-widget-container">
+              <behold-widget feed-id="W1xJ3CTs25p5orKfyCPL" columns="5"></behold-widget>
+            </div>
           </div>
         </div>
       </section>

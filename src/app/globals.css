@@ -98,7 +98,8 @@ nav.s{background:rgba(6,6,6,.97);border-bottom-color:rgba(245,196,0,.15);}
 .cip{font-family:var(--fd);font-size:.95rem;color:var(--y);letter-spacing:1px;}
 .cic{display:flex;align-items:center;gap:.4rem;margin-top:.4rem;}
 .qb{width:24px;height:24px;background:var(--b4);border:none;border-radius:6px;cursor:pointer;color:var(--tw);font-size:.7rem;display:flex;align-items:center;justify-content:center;transition:var(--tr);}
-.qb:hover{background:var(--y);color:var(--b0);}
+.qb:hover:not(:disabled){background:var(--y);color:var(--b0);}
+.qb:disabled{opacity:.35;cursor:not-allowed;}
 .qd{font-family:var(--fc);font-size:.85rem;font-weight:600;width:26px;text-align:center;}
 .cir{background:none;border:none;color:var(--tm);cursor:pointer;font-size:.8rem;align-self:flex-start;padding:4px;border-radius:4px;transition:var(--tr);}
 .cir:hover{color:#ff4444;}
@@ -320,7 +321,9 @@ nav.s{background:rgba(6,6,6,.97);border-bottom-color:rgba(245,196,0,.15);}
 .igh{display:inline-flex;align-items:center;gap:.7rem;margin-top:1.25rem;margin-bottom:2.5rem;text-decoration:none;color:var(--ts);font-family:var(--fc);font-size:1rem;letter-spacing:1px;transition:color .2s;}
 .igh:hover{color:var(--y);}
 .igh i{color:var(--y);font-size:1.2rem;}
-.igg{width:100%;max-width:1380px;margin:0 auto;padding:0 2rem;}
+.igg{width:100%;}
+.instagram-widget-container{width:100%;max-width:1380px;margin:0 auto;padding:0 2rem;}
+.instagram-widget-container behold-widget{width:100%!important;display:block!important;}
 behold-widget{width:100%;max-width:100%;display:block;--behold-font-family:'Barlow Condensed',sans-serif;}
 .igp{aspect-ratio:1;background:var(--b2);border:1px solid var(--b4);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:2rem;transition:var(--tr);cursor:pointer;}
 .igp:hover{border-color:var(--y);transform:scale(1.05);}
@@ -486,6 +489,8 @@ footer{background:var(--b0);border-top:1px solid var(--b3);padding:3.5rem 0 1.75
 .det-variant-stock{display:flex;align-items:center;gap:.5rem;font-family:var(--fc);font-size:.8rem;font-weight:700;letter-spacing:1px;color:#22c55e;margin-bottom:1.5rem;}
 .det-variant-stock i{font-size:.7rem;}
 .det-variant-stock.oos{color:#ef4444;}
+.det-stock-error{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:#ef4444;margin-bottom:.75rem;}
+.det-stock-error i{font-size:.75rem;}
 .det-add-btn:disabled{background:var(--b4);color:var(--tm);cursor:not-allowed;transform:none;}
 
 .det-beneficios{margin-bottom:1.5rem;}

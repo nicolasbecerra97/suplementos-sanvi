@@ -18,10 +18,11 @@ export default function ProductoDetalle({
   variantes: ProductoVariante[]
   comboItems: ComboItem[]
 }) {
-  const { addToCart } = useCart()
+  const { addToCart, cart } = useCart()
   const [qty, setQty] = useState(1)
   const [added, setAdded] = useState(false)
   const [ingOpen, setIngOpen] = useState(false)
+  const [stockError, setStockError] = useState(false)
 
   const tieneVariantes = variantes.length > 0
 
@@ -43,7 +44,12 @@ export default function ProductoDetalle({
 
   // Stock efectivo
   const stockEfectivo = tieneVariantes ? (varianteSel?.stock ?? 0) : producto.stock
-  const sinStock = tieneVariantes ? varianteSel?.stock === 0 : false
+  const sinStock = stockEfectivo === 0
+
+  // Cantidad ya en carrito para esta variante/producto
+  const cartKey = `${producto.id}_${varianteSel?.id ?? ''}`
+  const qtyInCart = cart.find(i => i.cartKey === cartKey)?.qty ?? 0
+  const remainingStock = Math.max(0, stockEfectivo - qtyInCart)
 
   // Sabor a mostrar en WhatsApp
   const saborLabel = varianteSel?.sabor ?? saborSel
@@ -62,8 +68,13 @@ export default function ProductoDetalle({
 
   const handleAdd = () => {
     if (sinStock) return
+    if (qtyInCart + qty > stockEfectivo) {
+      setStockError(true)
+      setTimeout(() => setStockError(false), 3000)
+      return
+    }
     const variante = varianteSel
-      ? { id: varianteSel.id, sabor: varianteSel.sabor, precio_especial: varianteSel.precio_especial }
+      ? { id: varianteSel.id, sabor: varianteSel.sabor, precio_especial: varianteSel.precio_especial, stock: varianteSel.stock }
       : undefined
     for (let i = 0; i < qty; i++) addToCart(producto, variante)
     setAdded(true)
@@ -193,7 +204,7 @@ export default function ProductoDetalle({
                           varianteSel?.id === v.id ? 'sel' : '',
                           v.stock === 0 ? 'oos' : '',
                         ].filter(Boolean).join(' ')}
-                        onClick={() => { if (v.stock > 0) setVarianteSel(v) }}
+                        onClick={() => { if (v.stock > 0) { setVarianteSel(v); setQty(1); setStockError(false) } }}
                         disabled={v.stock === 0}
                         title={v.stock === 0 ? 'Sin stock' : undefined}
                       >
@@ -245,15 +256,22 @@ export default function ProductoDetalle({
                     <i className="fa-solid fa-minus" />
                   </button>
                   <span className="qd">{qty}</span>
-                  <button className="qb" onClick={() => setQty(q => q + 1)}>
+                  <button className="qb" onClick={() => setQty(q => q + 1)} disabled={qty >= remainingStock}>
                     <i className="fa-solid fa-plus" />
                   </button>
                 </div>
               </div>
 
+              {stockError && (
+                <div className="det-stock-error">
+                  <i className="fa-solid fa-circle-xmark" />
+                  No hay suficiente stock disponible
+                </div>
+              )}
+
               {/* CTAs */}
               <div className="det-ctas">
-                <button className="det-add-btn" onClick={handleAdd} disabled={sinStock}>
+                <button className="det-add-btn" onClick={handleAdd} disabled={sinStock || remainingStock === 0}>
                   {sinStock
                     ? <><i className="fa-solid fa-ban" />SIN STOCK</>
                     : added
