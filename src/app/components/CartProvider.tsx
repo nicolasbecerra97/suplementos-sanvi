@@ -8,6 +8,7 @@ export type CartItem = {
   id: string
   variante_id?: string
   nombre: string
+  marca?: string
   sabor?: string
   precio: number
   imagen_url: string | null
@@ -23,6 +24,7 @@ type MinProduct = {
   precio_oferta: number | null
   imagen_url: string | null
   stock: number
+  marca?: { nombre: string }
   categoria?: { slug: string }
   variantes?: { imagen_url: string | null }[]
 }
@@ -72,6 +74,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         id: p.id,
         variante_id: variante?.id,
         nombre: p.nombre,
+        marca: p.marca?.nombre,
         sabor: variante?.sabor,
         precio: variante?.precio_especial ?? p.precio_oferta ?? p.precio,
         imagen_url: p.imagen_url,
@@ -104,7 +107,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
     if (!cart.length) return '#'
     let msg = 'Hola! Quiero hacer el siguiente pedido:\n\n'
     cart.forEach(i => {
-      const label = i.sabor ? `${i.nombre} (${i.sabor})` : i.nombre
+      const parts = [i.nombre, i.marca].filter(Boolean).join(' - ')
+      const label = i.sabor ? `${parts} (${i.sabor})` : parts
       msg += `• ${label} x${i.qty} - ${formatPrice(i.precio * i.qty)}\n`
     })
     msg += `\nTotal: ${formatPrice(cartTotal)}`
